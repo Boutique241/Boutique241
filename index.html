@@ -34,5 +34,28 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px}
 <div class="box" id="commander"><h3>Commander</h3><p>Paiement Airtel Money : <b>074005314</b><br>Commission Boutique241 : 10%</p><input placeholder="Ton nom"><input placeholder="Ton numéro WhatsApp"><input placeholder="Ton quartier à Libreville"><a class="btn" href="#"> Commander maintenant </a></div>
 <div class="box" id="vendre"><h3>Devenir commerçant</h3><p>Créer ta boutique gratuitement. Tu gardes 90% de chaque vente.</p><input placeholder="Nom de ta boutique"><input placeholder="Ton numéro WhatsApp"><input placeholder="Ce que tu vends"><textarea placeholder="Décris ta boutique"></textarea><a class="btn" href="#">Créér ma boutique</a></div>
 <footer>Boutique241 2026 - Libreville, Gabon<br>Paiement à Airtel Money 074005314</footer>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var btns = document.querySelectorAll('a');
+  btns.forEach(function(btn){
+    if(btn.textContent.trim() === 'Commander maintenant'){
+      btn.addEventListener('click', function(e){
+        e.preventDefault();
+        var inputs = document.querySelectorAll('input');
+        var nom = '', tel = '', quartier = '';
+        inputs.forEach(function(inp){
+          var p = (inp.placeholder || '').toLowerCase();
+          if(p.includes('ton nom')) nom = inp.value;
+          if(p.includes('whatsapp') && p.includes('ton num')) tel = inp.value;
+          if(p.includes('quartier')) quartier = inp.value;
+        });
+        if(!nom || !tel || !quartier){ alert('Remplis ton nom, ton numéro WhatsApp et ton quartier'); return; }
+        var msg = 'Bonjour Boutique241, je veux commander.%0A%0ANom: ' + encodeURIComponent(nom) + '%0AWhatsApp: ' + encodeURIComponent(tel) + '%0AQuartier: ' + encodeURIComponent(quartier);
+        window.open('https://wa.me/24174005314?text=' + msg, '_blank');
+      });
+    }
+  });
+});
+</script>
 </body>
 </html>
