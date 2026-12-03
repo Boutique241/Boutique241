@@ -35,7 +35,15 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px}
 <div class="box" id="vendre"><h3>Devenir commerçant</h3><div style="background:#e8ffe8;padding:10px;border-radius:10px">🎁 <b>1er MOIS GRATUIT pour tester !</b><br>Ensuite, seulement <b>10.000 FCFA / mois</b> pour garder ta boutique.</div><p>Créer ta boutique gratuitement. Tu gardes 90% de chaque vente.</p><input placeholder="Nom de ta boutique"><input placeholder="Ton numéro WhatsApp"><input placeholder="Ce que tu vends"><textarea placeholder="Décris ta boutique"></textarea><a class="btn" href="#" onclick="var p=... return false;">Créer ma boutique</a></div>>Créér ma boutique</a></div>
 <footer>Boutique241 2026 - Libreville, Gabon<br>Paiement à Airtel Money 074005314</footer>
 <script>
-var inputs = document.querySelectorAll('input, textarea');
+function trouve(texte, numero){
+  var tous = document.querySelectorAll('input, textarea');
+  var trouves = [];
+  for(var i=0;i<tous.length;i++){
+    var ph = (tous[i].placeholder || '').toLowerCase();
+    if(ph.indexOf(texte.toLowerCase()) !== -1) trouves.push(tous[i]);
+  }
+  return trouves[numero || 0] || null;
+}
 var btns = document.querySelectorAll('a');
 var btnCommander = null;
 var btnBoutique = null;
@@ -46,9 +54,9 @@ for(var i=0;i<btns.length;i++){
 if(btnCommander){
   btnCommander.addEventListener('click', function(e){
     e.preventDefault();
-    var nom = inputs[0] ? inputs[0].value : '';
-    var tel = inputs[1] ? inputs[1].value : '';
-    var quartier = inputs[2] ? inputs[2].value : '';
+    var nom = trouve('ton nom') ? trouve('ton nom').value : '';
+    var tel = trouve('whatsapp', 0) ? trouve('whatsapp', 0).value : '';
+    var quartier = trouve('quartier') ? trouve('quartier').value : '';
     if(!nom || !tel){ alert('Remplis ton nom et ton numero'); return; }
     var m = 'Bonjour Boutique241, je veux commander.\n\nNom: ' + nom + '\nWhatsApp: ' + tel + '\nQuartier: ' + quartier;
     window.open('https://wa.me/24174005314?text=' + encodeURIComponent(m), '_blank');
@@ -57,10 +65,10 @@ if(btnCommander){
 if(btnBoutique){
   btnBoutique.addEventListener('click', function(e){
     e.preventDefault();
-    var b = inputs[3] ? inputs[3].value.trim() : '';
-    var t = inputs[4] ? inputs[4].value.trim() : '';
-    var v = inputs[5] ? inputs[5].value.trim() : '';
-    var d = inputs[6] ? inputs[6].value.trim() : '';
+    var b = trouve('nom de ta boutique') ? trouve('nom de ta boutique').value.trim() : '';
+    var t = trouve('whatsapp', 1) ? trouve('whatsapp', 1).value.trim() : '';
+    var v = trouve('ce que tu vends') ? trouve('ce que tu vends').value.trim() : '';
+    var d = trouve('décris') ? trouve('décris').value.trim() : '';
     if(!b || !t){ alert('Remplis le nom de ta boutique et ton numero WhatsApp'); return; }
     var m2 = 'Bonjour Boutique241, je veux DEVENIR COMMERCANT.\n\nBoutique: ' + b + '\nWhatsApp: ' + t + '\nJe vends: ' + v + '\nDescription: ' + d + '\n\nJe veux profiter du 1er MOIS GRATUIT, puis 10.000 FCFA / mois.';
     window.open('https://wa.me/24174005314?text=' + encodeURIComponent(m2), '_blank');
