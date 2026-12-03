@@ -65,7 +65,7 @@ if(p.includes('quartier') && !quartier) quartier = inp.value;
 document.addEventListener('DOMContentLoaded', function(){
   var box = document.getElementById('vendre');
   if(!box) return;
-  var btn = box.querySelector('a');
+  var btn = box.querySelector('a, button');
   if(!btn) return;
   btn.addEventListener('click', function(e){
     e.preventDefault();
