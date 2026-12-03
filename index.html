@@ -60,29 +60,30 @@ if(p.includes('quartier') && !quartier) quartier = inp.value;
 });
 
 
-
-  <script>
+<script>
 document.addEventListener('DOMContentLoaded', function(){
-  var box = document.getElementById('vendre');
-  if(!box) return;
-  var btn = box.querySelector('a, button');
-  if(!btn) return;
+  var allBtns = document.querySelectorAll('a, button');
+  var btn = null;
+  allBtns.forEach(function(b){
+    if(b.textContent && b.textContent.includes('Créer ma boutique')) btn = b;
+  });
+  if(!btn) { alert('Bouton non trouvé'); return; }
   btn.addEventListener('click', function(e){
     e.preventDefault();
-    var inputs = box.querySelectorAll('input, textarea');
-    var boutique='', tel='', vends='', desc='';
-    inputs.forEach(function(inp){
-      var p = (inp.placeholder || '').toLowerCase();
-      if(p.includes('nom de ta boutique')) boutique = inp.value;
-      if(p.includes('whatsapp')) tel = inp.value;
-      if(p.includes('ce que tu vends')) vends = inp.value;
-      if(p.includes('décris')) desc = inp.value;
-    });
+    var container = btn.closest('div') || document.body;
+    // On remonte pour trouver les 4 champs
+    var parent = btn.parentElement;
+    for(var i=0;i<4;i++){ if(parent && parent.querySelectorAll('input, textarea').length < 4) parent = parent.parentElement; }
+    var inputs = parent.querySelectorAll('input, textarea');
+    var boutique = inputs[0] ? inputs[0].value.trim() : '';
+    var tel = inputs[1] ? inputs[1].value.trim() : '';
+    var vends = inputs[2] ? inputs[2].value.trim() : '';
+    var desc = inputs[3] ? inputs[3].value.trim() : '';
     if(!boutique || !tel){ alert('Remplis le nom de ta boutique et ton numéro WhatsApp'); return; }
     var msg = 'Bonjour Boutique241, je veux DEVENIR COMMERCANT.%0A%0ABoutique: ' + encodeURIComponent(boutique) + '%0AWhatsApp: ' + encodeURIComponent(tel) + '%0AJe vends: ' + encodeURIComponent(vends) + '%0ADescription: ' + encodeURIComponent(desc) + '%0A%0AJe veux profiter du 1er MOIS GRATUIT, puis 10.000 FCFA / mois.';
     window.open('https://wa.me/24174005314?text=' + msg, '_blank');
   });
 });
-</script>
+</script> 
 </body>
 </html>
