@@ -45,9 +45,11 @@ document.addEventListener('DOMContentLoaded', function(){
         var nom = '', tel = '', quartier = '';
         inputs.forEach(function(inp){
           var p = (inp.placeholder || '').toLowerCase();
-          if(p.includes('ton nom')) nom = inp.value;
-          if(p.includes('whatsapp') && p.includes('ton num')) tel = inp.value;
-          if(p.includes('quartier')) quartier = inp.value;
+          if(p.includes('ton nom') && !nom) nom = inp.value;
+if(p.includes('whatsapp') && p.includes('ton num') && !tel) tel = inp.value;
+if(p.includes('quartier') && !quartier) quartier = inp.value;
+          
+          
         });
         if(!nom || !tel || !quartier){ alert('Remplis ton nom, ton numéro WhatsApp et ton quartier'); return; }
         var msg = 'Bonjour Boutique241, je veux commander.%0A%0ANom: ' + encodeURIComponent(nom) + '%0AWhatsApp: ' + encodeURIComponent(tel) + '%0AQuartier: ' + encodeURIComponent(quartier);
