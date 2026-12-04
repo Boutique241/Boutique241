@@ -27,13 +27,47 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px}
 <header><h1>Boutique241</h1><p>Gabon - Le marché des commerçants</p></header>
 <div class="search"><input placeholder="Rechercher montre, chaussure..."></div>
 <a class="btn-vendre" href="#vendre">Vendre sur Boutique241 - Devenir commercant</a>
-<h2>Produits populaires</h2>
+<h2 id="produits">Produits populaires</h2>
 <div class="card"><img src="IMG-20261203-WA0133(1).jpg"><div><b>Montre Quartz pour Homme</b><div class="prix">12 000 FCFA</div><div class="vendeur">Vendu par Boutique241 - Libreville</div><a class="btn" href="#commander">Commander - Airtel Money</a></div></div>
 <div class="card"><img src="IMG-20261203-WA0132(1).jpg"><div><b></b></div>montre quartz pour homme<div><b>montre quartz pour Homme</b><div class="prix">12 000 FCFA</div><div class="vendeur">Vendu par Kicks Gabon - Libreville</div><a class="btn" href="#commander">Commander - Airtel Money</a></div></div>
 <div class="card"><img src="IMG-20261203-WA0134(1).jpg"><div><div><b> montre quartz pour homme</b><div class="prix">12 000 FCFA</div><div class="vendeur">Vendu par Mode Libreville 241</div><a class="btn" href="#commander">Commander - Airtel Money</a></div></div>
 <div class="box" id="commander"><h3>Commander</h3><p>Paiement Airtel Money : <b>074005314</b><br>Commission Boutique241 : 10%</p><input placeholder="Ton nom"><input placeholder="Ton numéro WhatsApp"><input placeholder="Ton quartier à Libreville"><a class="btn" href="#"> Commander maintenant </a></div>
 <div class="box" id="vendre"><h3>Devenir commerçant</h3><div style="background:#e8ffe8;padding:10px;border-radius:10px">🎁 <b>création de ta boutique en ligne !</b><br> à seulement <b>8.000 FCFA / mois</b></div><p> Tu gardes 90% de chaque vente.</p><input placeholder="Nom de ta boutique"><input placeholder="Ton numéro WhatsApp"><input placeholder="Ce que tu vends"><textarea placeholder="Décris ta boutique"></textarea><a class="btn" href="#" onclick="var p=... return false;">Créer ma boutique</a></div>
-<footer>Boutique241 2026 - Libreville, Gabon<br>Paiement à Airtel Money 074005314</footer>
+
+<div class="box">
+<h3>Salut, Commerçant ! 👋</h3>
+<p><b>Vue en direct :</b> 0 | <b>Visiteurs :</b> 2 | <b>Montant vendu :</b> 0 FCFA</p>
+<p>URGENT AUJOURD'HUI :<br>
+✅ 0 À confirmer<br>
+🔔 0 Rappels à faire<br>
+💬 0 Sans réponse</p>
+<p>
+<a href="#vendre" style="background:#EAB308;padding:10px 15px;border-radius:20px;color:black;text-decoration:none;font-weight:bold;">+ Ajouter un produit</a>
+</p>
+</div>
+
+<div class="box" id="commandes">
+<h3>📦 Mes Commandes</h3>
+<p>Les clients qui commandent arrivent ici sur ton WhatsApp.<br>
+Pour l'instant : <b>0 commande</b><br>
+Quand un client clique sur WhatsApp, note son nom ici.</p>
+<a href="https://wa.me/24174005314" style="background:#25D366;padding:10px 15px;border-radius:20px;color:white;text-decoration:none;font-weight:bold;">Voir WhatsApp</a>
+</div>
+
+
+<style>
+.nav-bas{position:fixed;bottom:0;left:0;right:0;background:#111;color:white;display:flex;justify-content:space-around;padding:12px 0;z-index:999;border-top:2px solid #EAB308;}
+.nav-bas a{color:white;text-decoration:none;text-align:center;font-size:13px;font-weight:bold;}
+.nav-bas a span{display:block;font-size:20px;}
+body{padding-bottom:70px;}
+</style>
+
+<div class="nav-bas">
+<a href="#top"><span>🏠</span>Accueil</a>
+<a href="#commandes"><span>📦</span>Commandes</a>
+<a href="#produits"><span>🛍️</span>Produits</a>
+<a href="#vendre"><span>☰</span>Autres</a>
+</div><footer>Boutique241 2026 - Libreville, Gabon<br>Paiement à Airtel Money 074005314</footer>
 <script>
 function trouve(texte, numero){
   var tous = document.querySelectorAll('input, textarea');
