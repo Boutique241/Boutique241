@@ -1,3 +1,5 @@
+<!DOCTYPE html>
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -5,59 +7,142 @@
 <style>
 body{font-family:Arial;margin:0;background:#f5f5f5}
 header{background:#111111;color:white;padding:18px;text-align:center}
-header h1{margin:0;font-size:28px}
+header h1{margin:0;font-size:32px}
+header p{margin:5px 0 0 0;font-size:17px}
 .search{margin:15px;background:white;padding:12px;border-radius:10px}
-.search input{width:100%;border:0;outline:0;font-size:16px}
-.btn-vendre{display:block;margin:0 15px;background:#C9A227;color:white;text-align:center;padding:14px;border-radius:10px;text-decoration:none;font-weight:bold}
+.search input{width:100%;border:0;outline:0;font-size:17px}
+.btn-vendre{display:block;margin:0 15px;background:#C6A227;color:white;text-align:center;padding:16px;border-radius:10px;font-weight:bold;font-size:18px;text-decoration:none}
 h2{padding:0 15px}
 .card{background:white;margin:15px;border-radius:12px;overflow:hidden}
 .card img{width:100%;height:220px;object-fit:cover}
 .card div{padding:12px}
 .prix{color:#ff5a00;font-weight:bold;font-size:20px}
 .vendeur{color:#666;font-size:13px}
-.btn{display:block;background:#111111;color:white;text-align:center;padding:12px;border-radius:8px;text-decoration:none;margin-top:10px;font-weight:bold}
+.btn{width:100%;padding:12px;border:0;border-radius:10px;background:black;color:white;font-size:16px;font-weight:bold}
 .box{background:white;margin:15px;padding:15px;border-radius:12px}
-.box input,.box textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
+.box input,.box textarea{width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;font-size:15px}
 footer{text-align:center;padding:20px;color:#888;font-size:13px}
+.whatsapp{position:fixed;bottom:20px;right:15px;background:#25D366;color:white;padding:12px 18px;border-radius:30px;font-weight:bold;text-decoration:none;z-index:999}
 </style>
 </head>
 <body>
-<header><h1>Boutique241</h1><p>Gabon - Le marché des commerçants</p></header>
-<div class="search"><input placeholder="Rechercher montre, chaussure..."></div>
-<a class="btn-vendre" href="#vendre">Vendre sur Boutique241 - Devenir commercant</a>
-<h2 id="produits">Produits populaires</h2>
-<div class="card"><img src="IMG-20261203-WA0133(1).jpg"><div><b>Montre Quartz pour Homme</b><div class="prix">12 000 FCFA</div><div class="vendeur">Vendu par Boutique241 - Libreville</div><a class="btn" href="#commander">Commander - Airtel Money</a></div></div>
-<div class="card"><img src="IMG-20261203-WA0132(1).jpg"><div><b></b></div>montre quartz pour homme<div><b>montre quartz pour Homme</b><div class="prix">12 000 FCFA</div><div class="vendeur">Vendu par Kicks Gabon - Libreville</div><a class="btn" href="#commander">Commander - Airtel Money</a></div></div>
-<div class="card"><img src="IMG-20261203-WA0134(1).jpg"><div><div><b> montre quartz pour homme</b><div class="prix">12 000 FCFA</div><div class="vendeur">Vendu par Mode Libreville 241</div><a class="btn" href="#commander">Commander - Airtel Money</a></div></div>
-<div class="box" id="commander"><h3>Commander</h3><p>Paiement Airtel Money : <b>074005314</b><br>Commission Boutique241 : 10%</p><input placeholder="Ton nom"><input placeholder="Ton numéro WhatsApp"><input placeholder="Ton quartier à Libreville"><a class="btn" href="#"> Commander maintenant </a></div>
-<div class="box" id="vendre"><h3>Devenir commerçant</h3><div style="background:#e8ffe8;padding:10px;border-radius:10px">🎁 <b>création de ta boutique en ligne !</b><br> à seulement <b>8.000 FCFA / mois</b></div><p> Tu gardes 90% de chaque vente.</p><input placeholder="Nom de ta boutique"><input placeholder="Ton numéro WhatsApp"><input placeholder="Ce que tu vends"><textarea placeholder="Décris ta boutique"></textarea><a class="btn" href="#" onclick="var p=... return false;">Créer ma boutique</a></div>
 
-m‎<script>
-‎function trouve(texte, numero){
-‎  var tous = document.querySelectorAll('input, textarea');
-‎  var trouves = [];
-‎  for(var i=0;i<tous.length;i++){
-‎    var ph = (tous[i].placeholder || '').toLowerCase();
-‎    if(ph.indexOf(texte.toLowerCase()) !== -1) trouves.push(tous[i]);
-‎  }
-‎  return trouves[numero || 0] || null;
-‎}
-‎var btns = document.querySelectorAll('a');
-‎var btnCommander = null;
-‎var btnBoutique = null;
-‎for(var i=0;i<btns.length;i++){
-‎  if(btns[i].textContent.indexOf('Commander maintenant') !== -1) btnCommander = btns[i];
-‎  if(btns[i].textContent.indexOf('Créer ma boutique') !== -1) btnBoutique = btns[i];
-‎}
-‎if(btnCommander){
-‎  btnCommander.addEventListener('click', function(e){
-‎    e.preventDefault();
-‎    var nom = trouve('ton nom') ? trouve('ton nom').value : '';
-‎    var tel = trouve('whatsapp', 0) ? trouve('whatsapp', 0).value : '';
-‎    var quartier = trouve('quartier') ? trouve('quartier').value : '';
-‎    if(!nom || !tel){ alert('Remplis ton nom et ton numero'); return; }
-‎    var m = 'Bonjour Boutique241, je veux commander.\n\nNom: ' + nom + '\nWhatsApp: ' + tel + '\nQuartier: ' + quartier;me/24174005314?text=Bonjour Boutique241, je veux créer ma boutique à 8.000 FCFA / mois" target="_blank" style="position:fixed; bottom:20px; right:20px; background:#25D366; color:white; padding:15px 20px; border-radius:50px; font-weight:bold; text-decoration:none; z-index:9999;">💬 WhatsApp</a>
+<header>
+<h1>Boutique241</h1>
+<p>Gabon - Le marché des commerçants</p>
+</header>
+
+<div class="search"><input type="text" placeholder="Rechercher montre, chaussure..."></div>
+
+<a class="btn-vendre" href="#vendre">Vendre sur Boutique241 - Devenir commerçant</a>
+
+<h2 id="produits">Produits populaires</h2>
+
+<!-- PRODUIT 1 -->
+<div class="card">
+<img src="IMG-20261203-WA0033(1).jpg">
+<div>
+<b>Montre Quartz pour Homme</b>
+<p class="prix">12 000 FCFA</p>
+<p class="vendeur">Vendu par Boutique241 - Libreville</p>
+<button class="btn">Commander - Airtel Money</button>
+</div>
+</div>
+
+<!-- PRODUIT 2 -->
+<div class="card">
+<img src="IMG-20261203-WA0132(1).jpg">
+<div>
+<p>montre quartz pour homme</p>
+<b>montre quartz pour Homme</b>
+<p class="prix">12 000 FCFA</p>
+<p class="vendeur">Vendu par Kicks Gabon - Libreville</p>
+<button class="btn">Commander - Airtel Money</button>
+</div>
+</div>
+
+<!-- PRODUIT 3 -->
+<div class="card">
+<img src="IMG-20261203-WA0134(1).jpg">
+<div>
+<p>montre quartz pour homme</p>
+<b>montre quartz pour Homme</b>
+<p class="prix">12 000 FCFA</p>
+<p class="vendeur">Vendu par Mode Libreville 241</p>
+<button class="btn">Commander - Airtel Money</button>
+</div>
+</div>
+
+<!-- COMMANDER -->
+<div class="box" id="commander">
+<h2>Commander</h2>
+<p>Paiement Airtel Money : <b>074005314</b><br>Commission Boutique241 : 10%</p>
+<input type="text" placeholder="Ton nom">
+<input type="text" placeholder="Ton numéro WhatsApp">
+<input type="text" placeholder="Ton quartier à Libreville">
+<button class="btn">Commander maintenant</button>
+</div>
+
+<!-- DEVENIR COMMERCANT -->
+<div class="box" id="vendre">
+<h2>Devenir commerçant</h2>
+<div style="background:#e8f8e8;padding:10px;border-radius:10px">
+<b>🎁 création de ta boutique en ligne !<br>à seulement 8.000 FCFA / mois</b>
+</div>
+<p>Tu gardes 90% de chaque vente.</p>
+<input type="text" placeholder="Nom de ta boutique">
+<input type="text" placeholder="Ton numéro WhatsApp">
+<input type="text" placeholder="Ce que tu vends">
+<textarea placeholder="Décris ta boutique"></textarea>
+<button class="btn">Créer ma boutique</button>
+</div>
+
+<footer>
+Boutique241 2026 - Libreville<br>
+Paiement à Airtel Money
+</footer>
+
+<a class="whatsapp" href="https://wa.me/24174005314">💬 WhatsApp</a>
+
+<script>
+function trouve(texte, numero){
+var tous = document.querySelectorAll('input, textarea');
+var trouves = [];
+for(var i=0;i<tous.length;i++){
+var ph = (tous[i].placeholder || '').toLowerCase();
+if(ph.indexOf(texte) != -1) trouves.push(tous[i]);
+}
+return trouves[numero || 0] || null;
+}
+var btns = document.querySelectorAll('button');
+var btnCommander = null;
+var btnBoutique = null;
+for(var i=0;i<btns.length;i++){
+if(btns[i].textContent.indexOf('Commander maintenant') != -1) btnCommander = btns[i];
+if(btns[i].textContent.indexOf('Créer ma boutique') != -1) btnBoutique = btns[i];
+}
+if(btnCommander){
+btnCommander.addEventListener('click', function(e){
+e.preventDefault();
+var nom = trouve('ton nom') ? trouve('ton nom').value : '';
+var tel = trouve('whatsapp', 0) ? trouve('whatsapp', 0).value : '';
+var quartier = trouve('quartier') ? trouve('quartier').value : '';
+if(!nom || !tel){ alert('Remplis ton nom et ton numero'); return; }
+var msg = "Bonjour Boutique241, je veux commander.\nNom: " + nom + "\nWhatsApp: " + tel + "\nQuartier: " + quartier;
+window.open("https://wa.me/24174005314?text=" + encodeURIComponent(msg), "_blank");
+});
+}
+if(btnBoutique){
+btnBoutique.addEventListener('click', function(e){
+e.preventDefault();
+var nomB = trouve('nom de ta boutique') ? trouve('nom de ta boutique').value : '';
+var telB = trouve('whatsapp', 1) ? trouve('whatsapp', 1).value : '';
+var vend = trouve('ce que tu vends') ? trouve('ce que tu vends').value : '';
+var msg2 = "Bonjour Boutique241, je veux creer ma boutique.\nBoutique: " + nomB + "\nWhatsApp: " + telB + "\nJe vends: " + vend;
+window.open("https://wa.me/24174005314?text=" + encodeURIComponent(msg2), "_blank");
+});
+}
+</script>
+
 </body>
 </html>
-
-</body></html>
