@@ -1,83 +1,114 @@
-
-<!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Boutique241 - BIG NASH JR</title>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boutique241 - Marketplace Gabon</title>
 <style>
-body{margin:0;font-family:sans-serif;background:#f1f5f9;padding-bottom:85px}
-.top{background:#111;color:#fff;padding:15px;display:flex;justify-content:space-between;align-items:center}
-.card{background:#fff;margin:12px;padding:15px;border-radius:15px}
-.btn{border:none;padding:10px 14px;border-radius:20px;font-weight:bold;margin:3px}
-.btn-bleu{background:#2563eb;color:#fff;width:100%;padding:14px;font-size:16px}
-.btn-vert{background:#25D366;color:#fff;padding:12px 18px;text-decoration:none;display:inline-block}
-input{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;display:flex;justify-content:space-around;padding:10px 0;z-index:999}
-.nav button{background:none;border:none;color:#fff;font-weight:bold;font-size:13px}
-.page{display:none}.page.active{display:block}
-</style></head>
+body{font-family:Arial;margin:0;background:#f5f5f5}
+header{background:#111111;color:white;padding:18px;text-align:center}
+header h1{margin:0;font-size:28px}
+.search{margin:15px;background:white;padding:12px;border-radius:10px}
+.search input{width:100%;border:0;outline:0;font-size:16px}
+.btn-vendre{display:block;margin:0 15px;background:#C9A227;color:white;text-align:center;padding:14px;border-radius:10px;text-decoration:none;font-weight:bold}
+h2{padding:0 15px}
+.card{background:white;margin:15px;border-radius:12px;overflow:hidden}
+.card img{width:100%;height:220px;object-fit:cover}
+.card div{padding:12px}
+.prix{color:#ff5a00;font-weight:bold;font-size:20px}
+.vendeur{color:#666;font-size:13px}
+.btn{display:block;background:#111111;color:white;text-align:center;padding:12px;border-radius:8px;text-decoration:none;margin-top:10px;font-weight:bold}
+.box{background:white;margin:15px;padding:15px;border-radius:12px}
+.box input,.box textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
+footer{text-align:center;padding:20px;color:#888;font-size:13px}
+</style>
+</head>
 <body>
+<header><h1>Boutique241</h1><p>Gabon - Le marché des commerçants</p></header>
+<div class="search"><input placeholder="Rechercher montre, chaussure..."></div>
+<a class="btn-vendre" href="#vendre">Vendre sur Boutique241 - Devenir commercant</a>
+<h2 id="produits">Produits populaires</h2>
+<div class="card"><img src="IMG-20261203-WA0133(1).jpg"><div><b>Montre Quartz pour Homme</b><div class="prix">12 000 FCFA</div><div class="vendeur">Vendu par Boutique241 - Libreville</div><a class="btn" href="#commander">Commander - Airtel Money</a></div></div>
+<div class="card"><img src="IMG-20261203-WA0132(1).jpg"><div><b></b></div>montre quartz pour homme<div><b>montre quartz pour Homme</b><div class="prix">12 000 FCFA</div><div class="vendeur">Vendu par Kicks Gabon - Libreville</div><a class="btn" href="#commander">Commander - Airtel Money</a></div></div>
+<div class="card"><img src="IMG-20261203-WA0134(1).jpg"><div><div><b> montre quartz pour homme</b><div class="prix">12 000 FCFA</div><div class="vendeur">Vendu par Mode Libreville 241</div><a class="btn" href="#commander">Commander - Airtel Money</a></div></div>
+<div class="box" id="commander"><h3>Commander</h3><p>Paiement Airtel Money : <b>074005314</b><br>Commission Boutique241 : 10%</p><input placeholder="Ton nom"><input placeholder="Ton numéro WhatsApp"><input placeholder="Ton quartier à Libreville"><a class="btn" href="#"> Commander maintenant </a></div>
+<div class="box" id="vendre"><h3>Devenir commerçant</h3><div style="background:#e8ffe8;padding:10px;border-radius:10px">🎁 <b>création de ta boutique en ligne !</b><br> à seulement <b>8.000 FCFA / mois</b></div><p> Tu gardes 90% de chaque vente.</p><input placeholder="Nom de ta boutique"><input placeholder="Ton numéro WhatsApp"><input placeholder="Ce que tu vends"><textarea placeholder="Décris ta boutique"></textarea><a class="btn" href="#" onclick="var p=... return false;">Créer ma boutique</a></div>
 
-<div class="top"><b>🛍️ Boutique241</b><span>BIG NASH JR | 🔔</span></div>
-
-<!-- ACCUEIL -->
-<div id="p-accueil" class="page active">
-<div class="card"><h3>Salut Kenny ! 👋</h3><p>Développez votre <b style="color:#2563eb">boutique</b> grâce à <b style="color:#2563eb">Boutique241.</b></p>
-<button class="btn" onclick="show('p-produits')">+ Nouveau produit</button> <button class="btn" onclick="show('p-commandes')">Gérer les commandes</button> <button class="btn" onclick="show('p-boutique')">Arranger ma vitrine</button>
-<p><b>Premiers pas 3 sur 5</b></p>
-<p>✅ Ajouter un premier produit - Terminé<br>✅ Choisir l'apparence de la vitrine<br>✅ Ajuster le formulaire de commande - Terminé</p></div>
-<div class="card"><b>URGENT AUJOURD'HUI</b><p>✅ 0 À confirmer<br>🔔 0 Rappels à faire<br>💬 0 Sans réponse</p>
-<p><b>Ventes totales : 0 FCFA</b> | <b>Gain net : 0 FCFA</b></p>
-<p><b>Vue en direct : 2 | Visiteurs : 2 | Montant vendu : 0 XAF</b></p></div>
+<div class="box">
+<h3>Salut, Commerçant ! 👋</h3>
+<p><b>Vue en direct :</b> 0 | <b>Visiteurs :</b> 2 | <b>Montant vendu :</b> 0 FCFA</p>
+<p>URGENT AUJOURD'HUI :<br>
+✅ 0 À confirmer<br>
+🔔 0 Rappels à faire<br>
+💬 0 Sans réponse</p>
+<p>
+<a href="#vendre" style="background:#EAB308;padding:10px 15px;border-radius:20px;color:black;text-decoration:none;font-weight:bold;">+ Ajouter un produit</a>
+</p>
 </div>
 
-<!-- COMMANDES -->
-<div id="p-commandes" class="page">
-<div class="card"><h3>📦 Commandes</h3><button class="btn btn-bleu" onclick="show('p-boutique')">+ Nouvelle commande</button>
-<p>Reçues 1 | Traitées 1 | Livrées 0</p>
-<hr><p><b>#1002 - bekale</b><br>+241 62 10 75 44<br>14 000 XAF - ✅ Confirmée</p>
-<a class="btn-vert" href="https://wa.me/24174005314">💬 Voir sur WhatsApp</a></div>
+<div class="box" id="commandes">
+<h3>📦 Mes Commandes</h3>
+<p>Les clients qui commandent arrivent ici sur ton WhatsApp.<br>
+Pour l'instant : <b>0 commande</b><br>
+Quand un client clique sur WhatsApp, note son nom ici.</p>
+<a href="https://wa.me/24174005314" style="background:#25D366;padding:10px 15px;border-radius:20px;color:white;text-decoration:none;font-weight:bold;">Voir WhatsApp</a>
 </div>
 
-<!-- PRODUITS -->
-<div id="p-produits" class="page">
-<div class="card"><h3>🛍️ Produits</h3><button class="btn btn-bleu">+ Nouveau produit</button>
-<p>Montre à quartz étanche pour homme<br><b>12 000 XAF</b> - 10 disponibles<br>1 produit</p></div>
-</div>
 
-<!-- BOUTIQUE CLIENT COMME COMMERZA -->
-<div id="p-boutique" class="page">
-<div class="card" style="text-align:center;background:#e0f2fe"><h2>✅ Livraison rapide<br>✅ Paiement à la livraison</h2><p><b>WHATSAPP : 074-00-53-14</b></p>
-<img src="IMG-20261203-WA0033(1).jpg" style="width:100%;border-radius:15px">
-<h3>Montre à quartz étanche pour homme en plastique, de haute qualité</h3>
-<p><b>12 000 XAF</b> <s>15 000 XAF</s></p>
-<p>Sous-total 12 000 XAF<br>Livraison 2 000 XAF<br><b>À RÉGLER : 14 000 XAF - Livraison comprise</b></p>
-<p><b>Laissez vos coordonnées pour commander : le livreur vous contacte</b></p>
-<input id="nom" placeholder="Prénom et nom">
-<input id="tel" placeholder="Téléphone +241 Ex: 07 12 34 56">
-<input id="ville" placeholder="Ville - Ex: Libreville">
-<input id="quartier" placeholder="Quartier ou adresse">
-<input id="infos" placeholder="Infos utiles pour le livreur">
-<button class="btn btn-bleu" onclick="commander()">Je commande - 14 000 XAF<br>Payez à la réception</button>
-<p>✅ Livré vite - À votre porte sous 24 à 72h<br>✅ Payez à la réception - Réglez quand le colis arrive</p>
-</div>
-</div>
+<style>
+.nav-bas{position:fixed;bottom:0;left:0;right:0;background:#111;color:white;display:flex;justify-content:space-around;padding:12px 0;z-index:999;border-top:2px solid #EAB308;}
+.nav-bas a{color:white;text-decoration:none;text-align:center;font-size:13px;font-weight:bold;}
+.nav-bas a span{display:block;font-size:20px;}
+body{padding-bottom:70px;}
+</style>
 
-<div class="nav">
-<button onclick="show('p-accueil')">🏠<br>Accueil</button>
-<button onclick="show('p-commandes')">📦<br>Command...</button>
-<button onclick="show('p-produits')">🛍️<br>Produits</button>
-<button onclick="show('p-boutique')">🏪<br>Boutique</button>
-<button onclick="show('p-accueil')">☰<br>Autres</button>
-</div>
-
+<div class="nav-bas">
+<a href="#top"><span>🏠</span>Accueil</a>
+<a href="#commandes"><span>📦</span>Commandes</a>
+<a href="#produits"><span>🛍️</span>Produits</a>
+<a href="#vendre"><span>☰</span>Autres</a>
+</div><footer>Boutique241 2026 - Libreville, Gabon<br>Paiement à Airtel Money 074005314</footer>
 <script>
-function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
-function commander(){
-var n=document.getElementById('nom').value;
-var t=document.getElementById('tel').value;
-var v=document.getElementById('ville').value;
-var q=document.getElementById('quartier').value;
-var msg="Bonjour Boutique241, je veux commander:%0AMontre à quartz - 12 000 XAF%0ATotal: 14 000 XAF%0ANom: "+n+"%0ATel: "+t+"%0AVille: "+v+"%0AQuartier: "+q;
-window.open("https://wa.me/24174005314?text="+msg,"_blank");
+function trouve(texte, numero){
+  var tous = document.querySelectorAll('input, textarea');
+  var trouves = [];
+  for(var i=0;i<tous.length;i++){
+    var ph = (tous[i].placeholder || '').toLowerCase();
+    if(ph.indexOf(texte.toLowerCase()) !== -1) trouves.push(tous[i]);
+  }
+  return trouves[numero || 0] || null;
+}
+var btns = document.querySelectorAll('a');
+var btnCommander = null;
+var btnBoutique = null;
+for(var i=0;i<btns.length;i++){
+  if(btns[i].textContent.indexOf('Commander maintenant') !== -1) btnCommander = btns[i];
+  if(btns[i].textContent.indexOf('Créer ma boutique') !== -1) btnBoutique = btns[i];
+}
+if(btnCommander){
+  btnCommander.addEventListener('click', function(e){
+    e.preventDefault();
+    var nom = trouve('ton nom') ? trouve('ton nom').value : '';
+    var tel = trouve('whatsapp', 0) ? trouve('whatsapp', 0).value : '';
+    var quartier = trouve('quartier') ? trouve('quartier').value : '';
+    if(!nom || !tel){ alert('Remplis ton nom et ton numero'); return; }
+    var m = 'Bonjour Boutique241, je veux commander.\n\nNom: ' + nom + '\nWhatsApp: ' + tel + '\nQuartier: ' + quartier;
+    window.open('https://wa.me/24174005314?text=' + encodeURIComponent(m), '_blank');
+  });
+}
+if(btnBoutique){
+  btnBoutique.addEventListener('click', function(e){
+    e.preventDefault();
+    var b = trouve('nom de ta boutique') ? trouve('nom de ta boutique').value.trim() : '';
+    var t = trouve('whatsapp', 1) ? trouve('whatsapp', 1).value.trim() : '';
+    var v = trouve('ce que tu vends') ? trouve('ce que tu vends').value.trim() : '';
+    var d = trouve('décris') ? trouve('décris').value.trim() : '';
+    if(!b || !t){ alert('Remplis le nom de ta boutique et ton numero WhatsApp'); return; }
+    var m2 = 'Bonjour Boutique241, je veux DEVENIR COMMERCANT.\n\nBoutique: ' + b + '\nWhatsApp: ' + t + '\nJe vends: ' + v + '\nDescription: ' + d + '\n\n Je veux créer ma boutique en ligne à 8.000 FCFA / mois.';
+    window.open('https://wa.me/24174005314?text=' + encodeURIComponent(m2), '_blank');
+  });
 }
 </script>
+<a href="https://wa.me/24174005314?text=Bonjour Boutique241, je veux créer ma boutique à 8.000 FCFA / mois" target="_blank" style="position:fixed; bottom:20px; right:20px; background:#25D366; color:white; padding:15px 20px; border-radius:50px; font-weight:bold; text-decoration:none; z-index:9999;">💬 WhatsApp</a>
+</body>
+</html>
+
 </body></html>
