@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Boutique Familiale - Madame Mengué</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fffaf0;color:#222}
+header{background:#000;color:#fff;text-align:center;padding:25px 15px}
+header h1{color:#d4af37;font-size:32px}
+header p{margin-top:6px}
+.hero{background:linear-gradient(135deg,#000,#3a2a00);color:#fff;text-align:center;padding:35px 15px}
+.hero h2{color:#d4af37;font-size:26px}
+.badge{display:inline-block;background:#d4af37;color:#000;padding:8px 15px;border-radius:20px;font-weight:bold;margin:5px}
+.filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:15px}
+.filters button{padding:10px 16px;border:1px solid #d4af37;background:#fff;border-radius:20px;cursor:pointer;font-weight:bold}
+.filters button.active{background:#000;color:#d4af37}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px;padding:15px}
+.card{border:1px solid #eee;border-radius:15px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.card img{width:100%;height:230px;object-fit:cover}
+.card-body{padding:15px}
+.price{color:#b8860b;font-weight:bold;margin:8px 0}
+.btn{display:block;text-align:center;background:#25D366;color:#fff;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:10px}
+.btn2{background:#000;color:#d4af37}
+.form{background:#000;color:#fff;padding:25px 15px;text-align:center}
+.form input,.form select{width:100%;max-width:400px;padding:12px;margin:6px auto;border-radius:10px;border:none;display:block}
+.float{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;padding:15px 20px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 5px 15px rgba(0,0,0,.3)}
+</style>
+</head>
+<body>
+
+<header>
+<h1>LA BOUTIQUE FAMILIALE</h1>
+<p>by Madame Mengué • Libreville • Gabon</p>
+<p>📞 074 34 09 74 / 066 00 33 33</p>
+</header>
+
+<div class="hero">
+<h2>Cérémonie Complète pour 200 Personnes</h2>
+<p style="margin:10px 0">Location + Service Traiteur - On s'occupe de TOUT</p>
+<span class="badge">200 Chaises</span>
+<span class="badge">20 Tables</span>
+<span class="badge">9 Tréteaux</span>
+<p style="margin-top:12px">Mariage • Anniversaire • Deuil • Baptême</p>
+<a class="btn" style="max-width:400px;margin:15px auto 0" href="https://wa.me/24174340974?text=Bonjour Madame Mengué, je veux réserver le PACK 200 PERSONNES">Réserver le Pack 200 Personnes</a>
+</div>
+
+<div class="filters">
+<button class="active" onclick="filter('all',this)">Tout</button>
+<button onclick="filter('location',this)">Location</button>
+<button onclick="filter('traiteur',this)">Traiteur</button>
+<button onclick="filter('pack',this)">Pack 200 Personnes</button>
+</div>
+
+<div class="grid" id="grid">
+
+<div class="card" data-cat="pack">
+<img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800" alt="Pack">
+<div class="card-body"><h3>⭐ PACK CÉRÉMONIE 200 PERSONNES</h3><p>200 Chaises + 20 Tables + 9 Tréteaux + Vaisselle Blanc/Or + Chafing Dish</p><div class="price">Devis sur WhatsApp</div><a class="btn" href="https://wa.me/24174340974?text=Bonjour Madame Mengué, je veux réserver le PACK 200 PERSONNES">Réserver - WhatsApp</a></div>
+</div>
+
+<div class="card" data-cat="traiteur">
+<img src="https://images.unsplash.com/photo-1555244162-803834f70033?w=800" alt="Traiteur">
+<div class="card-body"><h3>🍲 SERVICE TRAITEUR - On Cuisine Pour Vous</h3><p>Pour 50 à 200 personnes. Plats chauds, buffet de luxe, livraison à Libreville.</p><div class="price">Devis selon nombre de personnes</div><a class="btn" href="https://wa.me/24174340974?text=Bonjour, je veux un devis pour SERVICE TRAITEUR">Demander un Devis</a></div>
+</div>
+
+<div class="card" data-cat="location">
+<img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800" alt="Chiavari">
+<div class="card-body"><h3>Chaises Chiavari Blanches</h3><p>Chic pour mariage, baptême, anniversaire. Très propres.</p><div class="price">Prix sur WhatsApp</div><a class="btn" href="https://wa.me/24174340974?text=Bonjour, prix location Chaises Chiavari ?">Commander - WhatsApp</a></div>
+</div>
+
+<div class="card" data-cat="location">
+<img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800" alt="Plastiques">
+<div class="card-body"><h3>Chaises Plastiques Blanches</h3><p>Pour grandes fêtes, cérémonies, deuils. Stock de 200.</p><div class="price">Prix sur WhatsApp</div><a class="btn" href="https://wa.me/24174340974?text=Bonjour, prix location Chaises Plastiques ?">Commander - WhatsApp</a></div>
+</div>
+
+<div class="card" data-cat="location">
+<img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800" alt="Tables">
+<div class="card-body"><h3>Tables Rondes Blanches - 20 Tables</h3><p>Tables pliantes, idéales pour cérémonie 200 personnes.</p><div class="price">Prix sur WhatsApp</div><a class="btn" href="https://wa.me/24174340974?text=Bonjour, prix location Tables ?">Commander - WhatsApp</a></div>
+</div>
+
+<div class="card" data-cat="location">
+<img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800" alt="Chafing">
+<div class="card-body"><h3>Chafing Dish Or + Inox</h3><p>Pour garder vos plats au chaud, style buffet de luxe.</p><div class="price">Prix sur WhatsApp</div><a class="btn" href="https://wa.me/24174340974?text=Bonjour, prix location Chafing Dish ?">Commander - WhatsApp</a></div>
+</div>
+
+<div class="card" data-cat="location">
+<img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800" alt="Vaisselle">
+<div class="card-body"><h3>Vaisselle Blanc / Or</h3><p>Assiettes + Couverts dorés + Flûtes à champagne - Lot complet.</p><div class="price">Prix sur WhatsApp</div><a class="btn" href="https://wa.me/24174340974?text=Bonjour, prix location Vaisselle Blanc/Or ?">Commander - WhatsApp</a></div>
+</div>
+
+<div class="card" data-cat="location">
+<img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800" alt="Tréteaux">
+<div class="card-body"><h3>9 Tréteaux - Pour Buffet Traiteur</h3><p>Pour installer le buffet, les plats, les boissons.</p><div class="price">Prix sur WhatsApp</div><a class="btn" href="https://wa.me/24174340974?text=Bonjour, prix location Tréteaux ?">Commander - WhatsApp</a></div>
+</div>
+
+</div>
+
+<div class="form">
+<h2 style="color:#d4af37">Réserver Votre Cérémonie</h2>
+<p>Remplissez, on vous rappelle vite</p>
+<input type="text" id="nom" placeholder="Votre Nom">
+<input type="text" id="tel" placeholder="Votre Numéro WhatsApp">
+<select id="type"><option>Mariage</option><option>Anniversaire</option><option>Deuil</option><option>Baptême</option><option>Autre</option></select>
+<input type="text" id="nb" placeholder="Nombre de personnes ex: 200">
+<input type="text" id="date" placeholder="Date de l'événement">
+<a class="btn" href="#" onclick="sendWhatsApp();return false;">Envoyer sur WhatsApp</a>
+<p style="margin-top:15px">Ou appelez : 074 34 09 74 / 066 00 33 33</p>
+</div>
+
+<a class="float" href="https://wa.me/24174340974">💬 WhatsApp</a>
+
+<script>
+function filter(cat,btn){
+document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+document.querySelectorAll('.card').forEach(c=>{
+c.style.display=(cat==='all'||c.dataset.cat===cat)?'block':'none';
+});
+}
+function sendWhatsApp(){
+let n=document.getElementById('nom').value;
+let t=document.getElementById('tel').value;
+let ty=document.getElementById('type').value;
+let nb=document.getElementById('nb').value;
+let d=document.getElementById('date').value;
+let msg=`Bonjour Madame Mengué, je suis ${n} (${t}). Je veux réserver pour : ${ty}, ${nb} personnes, date : ${d}`;
+window.open('https://wa.me/24174340974?text='+encodeURIComponent(msg));
+}
+</script>
+</body>
+</html>
