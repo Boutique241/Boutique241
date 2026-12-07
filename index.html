@@ -1,83 +1,48 @@
-‎<!DOCTYPE html>
-‎<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-‎<title>Boutique241 - BIG NASH JR</title>
-‎<style>
-‎body{margin:0;font-family:sans-serif;background:#f1f5f9;padding-bottom:85px}
-‎.top{background:#111;color:#fff;padding:15px;display:flex;justify-content:space-between;align-items:center}
-‎.card{background:#fff;margin:12px;padding:15px;border-radius:15px}
-‎.btn{border:none;padding:10px 14px;border-radius:20px;font-weight:bold;margin:3px}
-‎.btn-bleu{background:#2563eb;color:#fff;width:100%;padding:14px;font-size:16px}
-‎.btn-vert{background:#25D366;color:#fff;padding:12px 18px;text-decoration:none;display:inline-block}
-‎input{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
-‎.nav{position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;display:flex;justify-content:space-around;padding:10px 0;z-index:999}
-‎.nav button{background:none;border:none;color:#fff;font-weight:bold;font-size:13px}
-‎.page{display:none}.page.active{display:block}
-‎</style></head>
-‎<body>
-‎
-‎<div class="top"><b>🛍️ Boutique241</b><span>BIG NASH JR | 🔔</span></div>
-‎
-‎<!-- ACCUEIL -->
-‎<div id="p-accueil" class="page active">
-‎<div class="card"><h3>Salut Kenny ! 👋</h3><p>Développez votre <b style="color:#2563eb">boutique</b> grâce à <b style="color:#2563eb">Boutique241.</b></p>
-‎<button class="btn" onclick="show('p-produits')">+ Nouveau produit</button> <button class="btn" onclick="show('p-commandes')">Gérer les commandes</button> <button class="btn" onclick="show('p-boutique')">Arranger ma vitrine</button>
-‎<p><b>Premiers pas 3 sur 5</b></p>
-‎<p>✅ Ajouter un premier produit - Terminé<br>✅ Choisir l'apparence de la vitrine<br>✅ Ajuster le formulaire de commande - Terminé</p></div>
-‎<div class="card"><b>URGENT AUJOURD'HUI</b><p>✅ 0 À confirmer<br>🔔 0 Rappels à faire<br>💬 0 Sans réponse</p>
-‎<p><b>Ventes totales : 0 FCFA</b> | <b>Gain net : 0 FCFA</b></p>
-‎<p><b>Vue en direct : 2 | Visiteurs : 2 | Montant vendu : 0 XAF</b></p></div>
-‎</div>
-‎
-‎<!-- COMMANDES -->
-‎<div id="p-commandes" class="page">
-‎<div class="card"><h3>📦 Commandes</h3><button class="btn btn-bleu" onclick="show('p-boutique')">+ Nouvelle commande</button>
-‎<p>Reçues 1 | Traitées 1 | Livrées 0</p>
-‎<hr><p><b>#1002 - bekale</b><br>+241 62 10 75 44<br>14 000 XAF - ✅ Confirmée</p>
-‎<a class="btn-vert" href="https://wa.me/24174005314">💬 Voir sur WhatsApp</a></div>
-‎</div>
-‎
-‎<!-- PRODUITS -->
-‎<div id="p-produits" class="page">
-‎<div class="card"><h3>🛍️ Produits</h3><button class="btn btn-bleu">+ Nouveau produit</button>
-‎<p>Montre à quartz étanche pour homme<br><b>12 000 XAF</b> - 10 disponibles<br>1 produit</p></div>
-‎</div>
-‎
-‎<!-- BOUTIQUE CLIENT COMME COMMERZA -->
-‎<div id="p-boutique" class="page">
-‎<div class="card" style="text-align:center;background:#e0f2fe"><h2>✅ Livraison rapide<br>✅ Paiement à la livraison</h2><p><b>WHATSAPP : 074-00-53-14</b></p>
-‎<img src="IMG-20261203-WA0033(1).jpg" style="width:100%;border-radius:15px">
-‎<h3>Montre à quartz étanche pour homme en plastique, de haute qualité</h3>
-‎<p><b>12 000 XAF</b> <s>15 000 XAF</s></p>
-‎<p>Sous-total 12 000 XAF<br>Livraison 2 000 XAF<br><b>À RÉGLER : 14 000 XAF - Livraison comprise</b></p>
-‎<p><b>Laissez vos coordonnées pour commander : le livreur vous contacte</b></p>
-‎<input id="nom" placeholder="Prénom et nom">
-‎<input id="tel" placeholder="Téléphone +241 Ex: 07 12 34 56">
-‎<input id="ville" placeholder="Ville - Ex: Libreville">
-‎<input id="quartier" placeholder="Quartier ou adresse">
-‎<input id="infos" placeholder="Infos utiles pour le livreur">
-‎<button class="btn btn-bleu" onclick="commander()">Je commande - 14 000 XAF<br>Payez à la réception</button>
-‎<p>✅ Livré vite - À votre porte sous 24 à 72h<br>✅ Payez à la réception - Réglez quand le colis arrive</p>
-‎</div>
-‎</div>
-‎
-‎<div class="nav">
-‎<button onclick="show('p-accueil')">🏠<br>Accueil</button>
-‎<button onclick="show('p-commandes')">📦<br>Command...</button>
-‎<button onclick="show('p-produits')">🛍️<br>Produits</button>
-‎<button onclick="show('p-boutique')">🏪<br>Boutique</button>
-‎<button onclick="show('p-accueil')">☰<br>Autres</button>
-‎</div>
-‎
-‎<script>
-‎function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
-‎function commander(){
-‎var n=document.getElementById('nom').value;
-‎var t=document.getElementById('tel').value;
-‎var v=document.getElementById('ville').value;
-‎var q=document.getElementById('quartier').value;
-‎var msg="Bonjour Boutique241, je veux commander:%0AMontre à quartz - 12 000 XAF%0ATotal: 14 000 XAF%0ANom: "+n+"%0ATel: "+t+"%0AVille: "+v+"%0AQuartier: "+q;
-‎window.open("https://wa.me/24174005314?text="+msg,"_blank");
-‎}
-‎</script>
-‎</body></html>
-‎
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boutique241 - BIG NASH JR</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#f1f5f9;padding-bottom:85px}
+.top{background:#111;color:#fff;padding:15px;display:flex;justify-content:space-between;align-items:center}
+.card{background:#fff;margin:12px;padding:15px;border-radius:15px}
+.btn{border:none;padding:10px 14px;border-radius:20px;font-weight:bold;margin:3px}
+.btn-bleu{background:#2563eb;color:#fff;width:100%;padding:14px;font-size:16px}
+.btn-vert{background:#25D366;color:#fff;padding:12px 18px;text-decoration:none;display:inline-block}
+input{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;display:flex;justify-content:space-around;padding:10px 0;z-index:999}
+.nav button{background:none;border:none;color:#fff;font-weight:bold;font-size:13px}
+.page{display:none}.page.active{display:block}
+</style></head>
+<body>
+
+<div class="top"><b>🛍️ Boutique241</b><span>BIG NASH JR | 🔔</span></div>
+
+<!-- ACCUEIL -->
+<div id="p-accueil" class="page active">
+<div class="card"><h3>Salut Kenny ! 👋</h3><p>Développez votre <b style="color:#2563eb">boutique</b> grâce à <b style="color:#2563eb">Boutique241.</b></p>
+<button class="btn" onclick="show('p-produits')">+ Nouveau produit</button> <button class="btn" onclick="show('p-commandes')">Gérer les commandes</button> <button class="btn" onclick="show('p-boutique')">Arranger ma vitrine</button>
+<p><b>Premiers pas 3 sur 5</b></p>
+<p>✅ Ajouter un premier produit - Terminé<br>✅ Choisir l'apparence de la vitrine<br>✅ Ajuster le formulaire de commande - Terminé</p></div>
+<div class="card"><b>URGENT AUJOURD'HUI</b><p>✅ 0 À confirmer<br>🔔 0 Rappels à faire<br>💬 0 Sans réponse</p>
+<p><b>Ventes totales : 0 FCFA</b> | <b>Gain net : 0 FCFA</b></p>
+<p><b>Vue en direct : 2 | Visiteurs : 2 | Montant vendu : 0 XAF</b></p></div>
+</div>
+
+<!-- COMMANDES -->
+<div id="p-commandes" class="page">
+<div class="card"><h3>📦 Commandes</h3><button class="btn btn-bleu" onclick="show('p-boutique')">+ Nouvelle commande</button>
+<p>Reçues 1 | Traitées 1 | Livrées 0</p>
+<hr><p><b>#1002 - bekale</b><br>+241 62 10 75 44<br>14 000 XAF - ✅ Confirmée</p>
+<a class="btn-vert" href="https://wa.me/24174005314">💬 Voir sur WhatsApp</a></div>
+</div>
+
+<!-- PRODUITS -->
+<div id="p-produits" class="page">
+<div class="card"><h3>🛍️ Produits</h3><button class="btn btn-bleu">+ Nouveau produit</button>
+<p>Montre à quartz étanche pour homme<br><b>12 000 XAF</b> - 10 disponibles<br>1 produit</p></div>
+</div>
+
+<!-- BOUTIQUE CLIENT COMME COMMERZA -->
+<div id="p-boutique" class="page">
+<div class="card" style="text-align:center;background:#e0f2fe"><h2>✅ Livraison rapide<br>✅ Paiement à la livraison</h2><p><b>WHATSAPP : 074-00-53-14</b></p>
+<img src="IMG-20261203-WA0033
