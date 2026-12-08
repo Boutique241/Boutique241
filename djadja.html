@@ -6,17 +6,21 @@
 <title>DJADJA SHOP - Beauté, Élégance, Style</title>
 <style>
 body{font-family:Arial,sans-serif;margin:0;background:#fffdf7;color:#333;text-align:center}
-header{background:linear-gradient(135deg,#fff8e1,#f5d67b,#fffdf7);color:#7a5c00;padding:40px 20px;border-bottom:3px solid #d4af37}
-header h1{font-size:42px;margin:0;letter-spacing:2px;color:#b8860b;text-shadow:0 1px 0 #fff}
-header p{font-size:18px;color:#8a6d00}
-.gold-btn{display:inline-block;background:linear-gradient(135deg,#e8c15a,#b8860b);color:white;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:bold;margin:10px;box-shadow:0 4px 10px rgba(212,175,55,0.4);border:none}
-.card{background:white;border-radius:20px;box-shadow:0 4px 20px rgba(212,175,55,0.25);padding:22px;margin:18px auto;max-width:460px;border:1px solid #f5e6a8}
+header{background:linear-gradient(135deg,#fff8e1,#f5d67b,#fffdf7);color:#7a5c00;padding:35px 20px;border-bottom:3px solid #d4af37}
+header h1{font-size:40px;margin:0;color:#b8860b;letter-spacing:1px}
+header p{color:#8a6d00;font-size:17px}
+.card{background:#fff;border-radius:20px;box-shadow:0 4px 20px rgba(212,175,55,.25);padding:20px;margin:18px auto;max-width:460px;border:1px solid #f5e6a8}
 .card h2{color:#b8860b}
-.price{font-size:22px;color:#b8860b;font-weight:bold}
-.form{background:white;border-radius:20px;box-shadow:0 4px 20px rgba(212,175,55,0.3);padding:25px;margin:20px auto;max-width:460px;border:2px solid #d4af37;text-align:left}
+.price{font-size:20px;color:#b8860b;font-weight:bold}
+.form{background:#fff;border-radius:20px;box-shadow:0 4px 20px rgba(212,175,55,.3);padding:25px;margin:20px auto;max-width:460px;border:2px solid #d4af37;text-align:left}
 .form h2{text-align:center;color:#b8860b}
 input,select,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #e8c15a;border-radius:12px;font-size:16px;box-sizing:border-box;background:#fffdf7}
 label{font-weight:bold;color:#7a5c00;font-size:14px}
+.gold-btn{display:block;width:100%;background:linear-gradient(135deg,#e8c15a,#b8860b);color:#fff;padding:15px;border-radius:30px;font-weight:bold;font-size:18px;border:none;cursor:pointer;box-shadow:0 4px 10px rgba(212,175,55,.4);margin-top:10px}
+.total-box{background:#fff8e1;border:1px dashed #d4af37;padding:12px;border-radius:12px;text-align:center;font-weight:bold;color:#7a5c00;margin-top:10px}
+.order-box{display:none;background:#fff;border:2px solid #25D366;border-radius:20px;padding:20px;margin:20px auto;max-width:460px;text-align:left;box-shadow:0 4px 15px rgba(0,0,0,.1)}
+.status{background:#fff3cd;color:#856404;padding:8px 12px;border-radius:20px;display:inline-block;font-weight:bold;font-size:14px}
+.cancel-btn{background:#ff4d4d;color:#fff;border:none;padding:12px 18px;border-radius:25px;font-weight:bold;width:100%;margin-top:12px;cursor:pointer}
 footer{background:#fff8e1;color:#7a5c00;padding:20px;font-size:14px;border-top:2px solid #d4af37}
 </style>
 </head>
@@ -26,28 +30,14 @@ footer{background:#fff8e1;color:#7a5c00;padding:20px;font-size:14px;border-top:2
 <h1>✨ DJADJA SHOP ✨</h1>
 <p>Beauté - Élégance - Style</p>
 <p>Bienvenue dans notre boutique 🤍</p>
+<p>WhatsApp : 077 90 41 61</p>
 </header>
 
-<div class="card">
-<h2>👗 MODE</h2>
-<p>Robes élégantes + Chaussures stylées</p>
-<p>Pour toutes vos occasions. Stock limité.</p>
-</div>
+<div class="card"><h2>👗 MODE</h2><p>Robes élégantes + Chaussures stylées</p><p class="price">Robe : 15 000 FCFA • Chaussures : 20 000 FCFA</p></div>
+<div class="card"><h2>💄 BEAUTÉ</h2><p>Sérums - Crèmes - Soins</p><p class="price">Sérum : 10 000 FCFA • Crème : 8 000 FCFA • Complément : 12 000 FCFA</p></div>
+<div class="card"><h2>📺 ABONNEMENT TV - ETV</h2><p>Abonnement TV illimité</p><p class="price">1 AN = 25 000 FCFA</p></div>
 
-<div class="card">
-<h2>💄 BEAUTÉ</h2>
-<p>Sérums - Crèmes - Soins</p>
-<p>Compléments alimentaires SUR COMMANDE</p>
-</div>
-
-<div class="card">
-<h2>📺 ABONNEMENT TV - ETV</h2>
-<p>Abonnement TV illimité</p>
-<p class="price">1 AN = 25 000 FCFA</p>
-<p>Activation rapide</p>
-</div>
-
-<div class="form">
+<div class="form" id="formulaire">
 <h2>🛒 PASSER COMMANDE</h2>
 <label>Votre Nom *</label>
 <input type="text" id="nom" placeholder="Ex: Awa Mba">
@@ -56,41 +46,5 @@ footer{background:#fff8e1;color:#7a5c00;padding:20px;font-size:14px;border-top:2
 <label>Votre Quartier pour la livraison *</label>
 <input type="text" id="quartier" placeholder="Ex: Nzeng-Ayong, Libreville">
 <label>Choisissez votre article *</label>
-<select id="article">
-<option value="Robe élégante">👗 Robe élégante</option>
-<option value="Chaussures stylées">👠 Chaussures stylées</option>
-<option value="Sérum">💧 Sérum</option>
-<option value="Crème hydratante">🧴 Crème hydratante</option>
-<option value="Complément alimentaire (sur commande)">💊 Complément alimentaire (sur commande)</option>
-<option value="Abonnement TV ETV - 1 AN = 25 000 FCFA">📺 Abonnement TV ETV - 1 AN = 25 000 FCFA</option>
-</select>
-<label>Quantité</label>
-<select id="quantite">
-<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
-</select>
-<label>Message (optionnel)</label>
-<textarea id="msg" placeholder="Précisez taille, couleur..."></textarea>
-<button class="gold-btn" style="width:100%;font-size:18px" onclick="commander()">Commander sur WhatsApp ✅</button>
-<p style="text-align:center;font-size:13px;color:#888">La commande part directement sur le WhatsApp de DJADJA SHOP</p>
-</div>
-
-<footer>
-DJADJA SHOP © 2026 - Libreville, Gabon<br>
-Or Léger • Blanc • Élégance
-</footer>
-
-<script>
-function commander(){
-var nom=document.getElementById('nom').value;
-var numero=document.getElementById('numero').value;
-var quartier=document.getElementById('quartier').value;
-var article=document.getElementById('article').value;
-var quantite=document.getElementById('quantite').value;
-var msg=document.getElementById('msg').value;
-if(!nom || !numero || !quartier){alert('Remplis ton Nom, ton Numéro et ton Quartier stp');return;}
-var texte="Bonjour DJADJA SHOP, je veux commander:%0A%0ANom: "+nom+"%0AMon numéro: "+numero+"%0AQuartier livraison: "+quartier+"%0AArticle: "+article+"%0AQuantité: "+quantite+"%0AMessage: "+msg;
-window.open("https://wa.me/241XXXXXXXXX?text="+texte,"_blank");
-}
-</script>
-</body>
-</html>
+<select id="article" onchange="calculer()">
+<option value="Robe élégante" data-prix="15000">👗 Robe élégante - 15 000 FC
