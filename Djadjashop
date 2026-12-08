@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DJADJA SHOP - Beauté, Élégance, Style</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#fff5f7;color:#333;text-align:center}
+header{background:linear-gradient(135deg,#ff5e8a,#d4a017);color:white;padding:40px 20px}
+header h1{font-size:42px;margin:0;letter-spacing:2px}
+header p{font-size:18px}
+.btn{display:inline-block;background:#25D366;color:white;padding:14px 25px;border-radius:30px;text-decoration:none;font-weight:bold;margin:15px}
+section{padding:25px 15px}
+.card{background:white;border-radius:20px;box-shadow:0 4px 15px rgba(0,0,0,0.1);padding:20px;margin:15px auto;max-width:450px}
+.card h2{color:#d4a017}
+.card img{width:100%;border-radius:15px}
+.price{font-size:22px;color:#e91e63;font-weight:bold}
+footer{background:#333;color:white;padding:20px;font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>DJADJA SHOP</h1>
+<p>Beauté - Élégance - Style</p>
+<p>Bienvenue dans votre boutique ✨</p>
+<a class="btn" href="https://wa.me/241XXXXXXXXX?text=Bonjour%20DJADJA%20SHOP%20je%20veux%20commander">Commander sur WhatsApp</a>
+</header>
+
+<section>
+<div class="card">
+<h2>👗 MODE</h2>
+<p>Robes élégantes + Chaussures stylées</p>
+<p>Pour toutes vos occasions. Stock limité.</p>
+<a class="btn" href="https://wa.me/241XXXXXXXXX?text=Je%20veux%20voir%20les%20robes%20et%20chaussures">Voir la collection</a>
+</div>
+
+<div class="card">
+<h2>💄 BEAUTÉ</h2>
+<p>Sérums - Crèmes - Soins</p>
+<p>Compléments alimentaires disponibles SUR COMMANDE.</p>
+<a class="btn" href="https://wa.me/241XXXXXXXXX?text=Je%20veux%20commander%20un%20produit%20beauté">Commander Beauté</a>
+</div>
+
+<div class="card">
+<h2>📺 ABONNEMENT TV - ETV</h2>
+<p>Abonnement TV illimité</p>
+<p class="price">1 AN = 25 000 FCFA</p>
+<p>Activation rapide</p>
+<a class="btn" href="https://wa.me/241XXXXXXXXX?text=Je%20veux%20l'abonnement%20TV%201%20AN%2025000">Activer mon abonnement</a>
+</div>
+</section>
+
+<footer>
+DJADJA SHOP © 2026 - Tous droits réservés<br>
+Libreville, Gabon
+</footer>
+
+</body>
+</html>
