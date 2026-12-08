@@ -5,41 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DJADJA SHOP - Beauté, Élégance, Style</title>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#fff5f7;color:#333;text-align:center}
-header{background:linear-gradient(135deg,#ff5e8a,#d4a017);color:white;padding:40px 20px}
-header h1{font-size:42px;margin:0;letter-spacing:2px}
-header p{font-size:18px}
-.btn{display:inline-block;background:#25D366;color:white;padding:14px 25px;border-radius:30px;text-decoration:none;font-weight:bold;margin:15px}
-section{padding:25px 15px}
-.card{background:white;border-radius:20px;box-shadow:0 4px 15px rgba(0,0,0,0.1);padding:20px;margin:15px auto;max-width:450px}
-.card h2{color:#d4a017}
-.card img{width:100%;border-radius:15px}
-.price{font-size:22px;color:#e91e63;font-weight:bold}
-footer{background:#333;color:white;padding:20px;font-size:14px}
+body{font-family:Arial,sans-serif;margin:0;background:#fffdf7;color:#333;text-align:center}
+header{background:linear-gradient(135deg,#fff8e1,#f5d67b,#fffdf7);color:#7a5c00;padding:40px 20px;border-bottom:3px solid #d4af37}
+header h1{font-size:42px;margin:0;letter-spacing:2px;color:#b8860b;text-shadow:0 1px 0 #fff}
+header p{font-size:18px;color:#8a6d00}
+.gold-btn{display:inline-block;background:linear-gradient(135deg,#e8c15a,#b8860b);color:white;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:bold;margin:10px;box-shadow:0 4px 10px rgba(212,175,55,0.4);border:none}
+.card{background:white;border-radius:20px;box-shadow:0 4px 20px rgba(212,175,55,0.25);padding:22px;margin:18px auto;max-width:460px;border:1px solid #f5e6a8}
+.card h2{color:#b8860b}
+.price{font-size:22px;color:#b8860b;font-weight:bold}
+.form{background:white;border-radius:20px;box-shadow:0 4px 20px rgba(212,175,55,0.3);padding:25px;margin:20px auto;max-width:460px;border:2px solid #d4af37;text-align:left}
+.form h2{text-align:center;color:#b8860b}
+input,select,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #e8c15a;border-radius:12px;font-size:16px;box-sizing:border-box;background:#fffdf7}
+label{font-weight:bold;color:#7a5c00;font-size:14px}
+footer{background:#fff8e1;color:#7a5c00;padding:20px;font-size:14px;border-top:2px solid #d4af37}
 </style>
 </head>
 <body>
 
 <header>
-<h1>DJADJA SHOP</h1>
+<h1>✨ DJADJA SHOP ✨</h1>
 <p>Beauté - Élégance - Style</p>
-<p>Bienvenue dans notre boutique ✨</p>
-<a class="btn" href="https://wa.me/241XXXXXXXXX?text=Bonjour%20DJADJA%20SHOP%20je%20veux%20commander">Commander sur WhatsApp</a>
+<p>Bienvenue dans notre boutique 🤍</p>
 </header>
 
-<section>
 <div class="card">
 <h2>👗 MODE</h2>
 <p>Robes élégantes + Chaussures stylées</p>
 <p>Pour toutes vos occasions. Stock limité.</p>
-<a class="btn" href="https://wa.me/241XXXXXXXXX?text=Je%20veux%20voir%20les%20robes%20et%20chaussures">Voir la collection</a>
 </div>
 
 <div class="card">
 <h2>💄 BEAUTÉ</h2>
 <p>Sérums - Crèmes - Soins</p>
-<p>Compléments alimentaires disponibles SUR COMMANDE.</p>
-<a class="btn" href="https://wa.me/241XXXXXXXXX?text=Je%20veux%20commander%20un%20produit%20beauté">Commander Beauté</a>
+<p>Compléments alimentaires SUR COMMANDE</p>
 </div>
 
 <div class="card">
@@ -47,14 +45,52 @@ footer{background:#333;color:white;padding:20px;font-size:14px}
 <p>Abonnement TV illimité</p>
 <p class="price">1 AN = 25 000 FCFA</p>
 <p>Activation rapide</p>
-<a class="btn" href="https://wa.me/241XXXXXXXXX?text=Je%20veux%20l'abonnement%20TV%201%20AN%2025000">Activer mon abonnement</a>
 </div>
-</section>
+
+<div class="form">
+<h2>🛒 PASSER COMMANDE</h2>
+<label>Votre Nom *</label>
+<input type="text" id="nom" placeholder="Ex: Awa Mba">
+<label>Votre Numéro WhatsApp *</label>
+<input type="tel" id="numero" placeholder="Ex: 077 00 00 00">
+<label>Votre Quartier pour la livraison *</label>
+<input type="text" id="quartier" placeholder="Ex: Nzeng-Ayong, Libreville">
+<label>Choisissez votre article *</label>
+<select id="article">
+<option value="Robe élégante">👗 Robe élégante</option>
+<option value="Chaussures stylées">👠 Chaussures stylées</option>
+<option value="Sérum">💧 Sérum</option>
+<option value="Crème hydratante">🧴 Crème hydratante</option>
+<option value="Complément alimentaire (sur commande)">💊 Complément alimentaire (sur commande)</option>
+<option value="Abonnement TV ETV - 1 AN = 25 000 FCFA">📺 Abonnement TV ETV - 1 AN = 25 000 FCFA</option>
+</select>
+<label>Quantité</label>
+<select id="quantite">
+<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+</select>
+<label>Message (optionnel)</label>
+<textarea id="msg" placeholder="Précisez taille, couleur..."></textarea>
+<button class="gold-btn" style="width:100%;font-size:18px" onclick="commander()">Commander sur WhatsApp ✅</button>
+<p style="text-align:center;font-size:13px;color:#888">La commande part directement sur le WhatsApp de DJADJA SHOP</p>
+</div>
 
 <footer>
-DJADJA SHOP © 2026 - Tous droits réservés<br>
-Libreville, Gabon
+DJADJA SHOP © 2026 - Libreville, Gabon<br>
+Or Léger • Blanc • Élégance
 </footer>
 
+<script>
+function commander(){
+var nom=document.getElementById('nom').value;
+var numero=document.getElementById('numero').value;
+var quartier=document.getElementById('quartier').value;
+var article=document.getElementById('article').value;
+var quantite=document.getElementById('quantite').value;
+var msg=document.getElementById('msg').value;
+if(!nom || !numero || !quartier){alert('Remplis ton Nom, ton Numéro et ton Quartier stp');return;}
+var texte="Bonjour DJADJA SHOP, je veux commander:%0A%0ANom: "+nom+"%0AMon numéro: "+numero+"%0AQuartier livraison: "+quartier+"%0AArticle: "+article+"%0AQuantité: "+quantite+"%0AMessage: "+msg;
+window.open("https://wa.me/241XXXXXXXXX?text="+texte,"_blank");
+}
+</script>
 </body>
 </html>
