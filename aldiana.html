@@ -6,7 +6,7 @@
 <title>Les Couleurs d'Aldiana 👑</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#FFF9F5}
+body{background:#FFF9F5;padding-bottom:80px}
 header{background:#FFF9F0;text-align:center;padding:22px 15px;border-bottom:3px solid #E91E63}
 header img.logo{width:300px;max-width:92%;height:auto;object-fit:contain;background:#fff;border-radius:20px;padding:8px}
 header h1{color:#4A234A;font-size:26px;margin-top:10px}
@@ -37,65 +37,38 @@ footer a{color:#FFD700}
 <p>📍 Port-Gentil<br>🚚 Livraison partout au Gabon<br>📱 WhatsApp : 066 85 80 83</p>
 <a class="btn" href="https://wa.me/24166858083?text=Bonjour%20Aldiana%2C%20je%20veux%20commander">Commander sur WhatsApp</a>
 </header>
-<script>
-let photoData = "";
-document.getElementById('photo-input').addEventListener('change', function(e){
-  let f = e.target.files[0];
-  if(!f) return;
-  let r = new FileReader();
-  r.onload = function(ev){
-    photoData = ev.target.result;
-    let img = document.getElementById('apercu');
-    img.src = photoData;
-    img.style.display = 'block';
-  };
-  r.readAsDataURL(f);
-});
 
-function ouvrirAjout(){
-  let code = prompt("Code vendeuse ?");
-  if(code !== "6685"){ alert("Code faux. Demande à Aldiana."); return; }
-  document.getElementById('modal-ajout').style.display = 'block';
-}
-function fermerAjout(){ document.getElementById('modal-ajout').style.display = 'none'; }
+<!-- BOUTON VENDEUSE - TOUJOURS VISIBLE EN BAS -->
+<button onclick="ouvrirAjout()" style="position:fixed;bottom:20px;right:15px;z-index:9999;background:#4A234A;color:#fff;border:2px solid #FFD700;padding:14px 18px;border-radius:50px;font-weight:bold;font-size:14px;box-shadow:0 4px 15px rgba(0,0,0,.4)">➕ Ajouter un produit</button>
 
-function enregistrerProduit(){
-  let nom = document.getElementById('nom-input').value;
-  let desc = document.getElementById('desc-input').value;
-  let prix = document.getElementById('prix-input').value;
-  let cat = document.getElementById('cat-input').value;
-  if(!photoData || !nom){ alert("Choisis une photo et écris le nom"); return; }
-  let liste = JSON.parse(localStorage.getItem('aldiana_produits') || '[]');
-  liste.unshift({photo:photoData, nom:nom, desc:desc, prix:prix, cat:cat});
-  localStorage.setItem('aldiana_produits', JSON.stringify(liste));
-  afficherProduits();
-  fermerAjout();
-  alert("Produit ajouté ! ✅");
-  document.getElementById('nom-input').value="";
-  document.getElementById('prix-input').value="";
-  document.getElementById('desc-input').value="";
-  photoData="";
-  document.getElementById('apercu').style.display='none';
-}
+<!-- PRODUITS QUE ELLE AJOUTE ELLE-MÊME -->
+<div id="mes-produits-section" style="display:none">
+<h2>✨ Nouveaux Produits</h2>
+<div class="grid" id="mes-produits"></div>
+</div>
 
-function afficherProduits(){
-  let liste = JSON.parse(localStorage.getItem('aldiana_produits') || '[]');
-  if(liste.length === 0) return;
-  document.getElementById('mes-produits-section').style.display='block';
-  document.getElementById('mes-produits').innerHTML = liste.map((p,i)=>`
-  <div class="card"><img src="${p.photo}"><h3>${p.nom} - ${p.cat}</h3><p>${p.desc}</p><div class="price">${p.prix}</div><a href="https://wa.me/24166858083?text=Bonjour, je veux ${encodeURIComponent(p.nom)}">Commander</a><button onclick="supprimerProduit(${i})" style="display:block;margin:5px auto;background:#ff4444;color:#fff;border:none;padding:6px 12px;border-radius:15px">Supprimer</button></div>
-  `).join('');
-}
-function supprimerProduit(i){
-  if(!confirm("Supprimer ce produit ?")) return;
-  let liste = JSON.parse(localStorage.getItem('aldiana_produits') || '[]');
-  liste.splice(i,1);
-  localStorage.setItem('aldiana_produits', JSON.stringify(liste));
-  afficherProduits();
-  if(liste.length===0) document.getElementById('mes-produits-section').style.display='none';
-}
-afficherProduits();
-</script>
+<!-- POPUP AJOUT -->
+<div id="modal-ajout" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:10000;padding:20px;overflow:auto">
+<div style="background:#fff;border-radius:20px;padding:20px;max-width:400px;margin:30px auto">
+<h3 style="text-align:center">Ajouter un produit</h3>
+<p style="font-size:13px;color:#777;text-align:center">1. Choisis la photo dans ta galerie<br>2. Écris le nom et le prix<br>3. Appuie sur Enregistrer</p>
+<input type="file" id="photo-input" accept="image/*" style="width:100%;margin:12px 0;padding:10px;background:#FFF9F5;border-radius:10px">
+<img id="apercu" style="width:100%;border-radius:12px;display:none">
+<input type="text" id="nom-input" placeholder="Nom du produit : ex: Pyjama Rose" style="width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px">
+<input type="text" id="desc-input" placeholder="Description : ex: Top + short + bonnet" style="width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px">
+<input type="text" id="prix-input" placeholder="Prix : ex: 15.000 FCFA" style="width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px">
+<select id="cat-input" style="width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px">
+<option value="Pyjamas">🌙 Pyjamas</option>
+<option value="Noël">🎄 Noël</option>
+<option value="Perruques">💇‍♀️ Perruques</option>
+<option value="Robes">👗 Robes</option>
+<option value="Chic Diva">✨ Chic Diva</option>
+<option value="Mundika">🌿 Mundika</option>
+</select>
+<button onclick="enregistrerProduit()" style="width:100%;background:#25D366;color:#fff;border:none;padding:13px;border-radius:20px;font-weight:bold">✅ Enregistrer</button>
+<button onclick="fermerAjout()" style="width:100%;background:#eee;border:none;padding:10px;border-radius:20px;margin-top:8px">Annuler</button>
+</div>
+</div>
 
 <nav>
 <a href="#pyjama">🌙 Pyjamas</a>
@@ -144,34 +117,34 @@ afficherProduits();
 <div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0034.jpg"><h3>Robe Chic Rose</h3><p>Rose vif.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
 <div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0033.jpg"><h3>Ensemble Chic Rouge Brique</h3><p>Pantalon large + chemise rouge brique, col fleuri.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
 <div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0032.jpg"><h3>Robe Longue Chic Rouge à Motifs</h3><p>Rouge avec motifs, style boubou chic.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
-<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0031.jpg"><h3>Robe Longue Chic </h3><p>Pagne, devant + dos. Très africaine.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
+<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0031.jpg"><h3>Robe Longue Chic Jaune / Orange</h3><p>Pagne, devant + dos. Très africaine.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
 </div>
 
 <h2 id="chic">✨ Collection Chic Diva</h2>
 <div class="grid">
 <div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0030.jpg"><h3>Ensemble 2 Pièces Rouge</h3><p>Top épaules dénudées rouge + longue jupe rouge boutons.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
-<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0028.jpg"><h3>Ensemble Chic tenues bleues - 2 couleurs</h3><p>Gilet Noir OU Blanc + pantalon à grosses cœur rose.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
-<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0027.jpg"><h3>ensemble Chic Bordeaux - Soirée</h3><p>Une épaule, haut pagne rose / bordeaux. Mariages.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
-<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0026.jpg"><h3>Ensemble Chic Bordeaux - soirée</h3><p>Chemise + pantalon large bordeaux, col fleuri.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
-<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0025.jpg"><h3>Ensemble Chic coeurs rose tenues blanches - 2 couleurs</h3><p>Gilet Noir OU Blanc + pantalon à grosses coeurs rose.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
-<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0021.jpg"><h3>huile d'avocat Les Couleurs d'Aldiana- 100ml / 1L</h3><p>Huiles 100% naturelles Mundika. Choisis ton huile sur WhatsApp.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
+<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0028.jpg"><h3>Ensemble Chic Fleurs Bleues - 2 couleurs</h3><p>Gilet Noir OU Blanc + pantalon à grosses fleurs bleues.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
+<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0027.jpg"><h3>Robe Longue Chic Bordeaux - Soirée</h3><p>Une épaule, haut pagne rose / bordeaux. Mariages.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
+<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0026.jpg"><h3>Ensemble Chic Bordeaux - Bureau</h3><p>Chemise + pantalon large bordeaux, col fleuri.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
+<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0025.jpg"><h3>Ensemble Chic Fleurs Bleues - 2 couleurs</h3><p>Gilet Noir OU Blanc + pantalon à grosses fleurs bleues.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
+<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0021.jpg"><h3>Pack Huiles Mundika - 100ml / 1L</h3><p>Huiles 100% naturelles Mundika. Choisis ton huile sur WhatsApp.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
 </div>
 
 <h2 id="mundika">🌿 Mundika - Huiles & Beurres 100% Naturels</h2>
 <div class="grid">
-<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0020.jpg"><h3>Beurre d'orange Les Couleurs d'Aldiana - 100ml / 1L</h3><p>Nourrit cheveux, hydrate peau, éclat. Vitamines A, D, E.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
-<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0019.jpg"><h3>Huile d'amande Les Couleurs d'Aldiana - 1KG</h3><p>Peau et cheveux, odeur orange douce, très hydratant.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
-<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0018.jpg"><h3>Huile d'olive Les Couleurs d'Aldiana - 100ml / 1L</h3><p>Pressée à froid. Peaux sensibles, bébés, cheveux secs.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
-<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0017.jpg"><h3>Huile de chébéLes Couleurs d'Aldiana - 100ml / 1L</h3><p>Nourrit cheveux, hydrate peau, fortifie ongles.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
-<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0016.jpg"><h3>Huile de jojoba Les Couleurs d'Aldiana - 100ml / 1L</h3><p>Fait pousser cheveux, arrête casse, cheveux crépus.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
-<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0015.jpg"><h3>poudre de Nila Mundika - 100ml / 1L</h3><p>Pressée à froid. Peau grasse, anti-boutons, cheveux brillants.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
-<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0014.jpg"><h3>Beurre de mangue Mundika</h3><p>Éclaircir naturellement, teint uniforme, masques, gommages.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
-<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0013.jpg"><h3>Poudre de cacao Mundika</h3><p>Petit pot  / 1KG à confirmer. Teint lumineux.</p><div class="price"></div><a href="https://wa.me/24166858083">Commander</a></div>
+<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0020.jpg"><h3>Beurre d'Orange Mundika - 1KG</h3><p>Peau et cheveux, odeur orange douce, très hydratant.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
+<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0019.jpg"><h3>Huile d'Amande Douce Mundika - 100ml / 1L</h3><p>Pressée à froid. Peaux sensibles, bébés, cheveux secs.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
+<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0018.jpg"><h3>Huile d'Olive Mundika - 100ml / 1L</h3><p>Nourrit cheveux, hydrate peau, fortifie ongles.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
+<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0017.jpg"><h3>Huile de Chébé Mundika - 100ml / 1L</h3><p>Fait pousser cheveux, arrête casse, cheveux crépus.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
+<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0016.jpg"><h3>Huile de Jojoba Mundika - 100ml / 1L</h3><p>Pressée à froid. Peau grasse, anti-boutons, cheveux brillants.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
+<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0015.jpg"><h3>Poudre de Nila Mundika</h3><p>Éclaircir naturellement, teint uniforme, masques, gommages.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
+<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0014.jpg"><h3>Beurre de Mangue Mundika</h3><p>Petit pot 3.800 FCFA / 500g 5.000 FCFA / 1KG à confirmer.</p><div class="price">3.800 FCFA - 5.000 FCFA</div><a href="https://wa.me/24166858083">Commander</a></div>
+<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0013.jpg"><h3>Beurre de Carottes Mundika</h3><p>Petit pot 3.500 FCFA / 1KG à confirmer. Teint lumineux.</p><div class="price">3.500 FCFA</div><a href="https://wa.me/24166858083">Commander</a></div>
 <div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0012.jpg"><h3>Beurre de Carottes Mundika - 1KG</h3><p>Teint lumineux, peau et cheveux.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
-<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0011.jpg"><h3>Huile de karité Les Couleurs d'Aldiana - 1L</h3><p>Cheveux, peau, massages. La classique.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
-<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0010.jpg"><h3>Huile de coco Les Couleurs d'Aldiana - 1L</h3><p>Cheveux, peau, massages. La classique.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
-<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0009.jpg"><h3>Huile de Molato Les Couleurs d'Aldiana - 100ml / 1L</h3><p>Teint uniforme, lumineux, anti-taches.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
-<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0008.jpg"><h3>Huile de Molato Les Couleurs d'Aldiana - 100ml / 1L</h3><p>Teint uniforme, lumineux, anti-taches. 100% Pure Mundika.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
+<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0011.jpg"><h3>Huile de Coco Mundika - 1L</h3><p>Cheveux, peau, massages. La classique.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
+<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0010.jpg"><h3>Huile de Coco Mundika - 1L</h3><p>Cheveux, peau, massages. La classique.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
+<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0009.jpg"><h3>Huile de Molato à la Carotte - 100ml / 1L</h3><p>Teint uniforme, lumineux, anti-taches.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
+<div class="card"><img src="https://boutique241.vercel.app/IMG-20261209-WA0008.jpg"><h3>Huile de Molato à la Carotte - 100ml / 1L</h3><p>Teint uniforme, lumineux, anti-taches. 100% Pure Mundika.</p><div class="price">Prix à confirmer</div><a href="https://wa.me/24166858083">Commander</a></div>
 </div>
 
 <footer>
@@ -179,12 +152,15 @@ afficherProduits();
 <p>Beauté - Élégance - Qualité</p>
 <p>📍 Port-Gentil | 🚚 Livraison partout au Gabon</p>
 <p>📱 WhatsApp Unique : 066 85 80 83</p>
-<p style="margin-top:12px;font-size:12px;opacity:.8">Boutique créée avec Boutique241 - 15.000 FCFA /</p>
+<p style="margin-top:12px;font-size:12px;opacity:.8">Boutique créée avec Boutique241 - 15.000 FCFA / mois</p>
 <a class="btn" href="https://wa.me/24166858083">Commander maintenant</a>
 </footer>
+
 <script>
 let photoData = "";
-document.getElementById('photo-input').addEventListener('change', function(e){
+let inputPhoto = document.getElementById('photo-input');
+if(inputPhoto){
+inputPhoto.addEventListener('change', function(e){
   let f = e.target.files[0];
   if(!f) return;
   let r = new FileReader();
@@ -196,14 +172,13 @@ document.getElementById('photo-input').addEventListener('change', function(e){
   };
   r.readAsDataURL(f);
 });
-
+}
 function ouvrirAjout(){
   let code = prompt("Code vendeuse ?");
   if(code !== "6685"){ alert("Code faux. Demande à Aldiana."); return; }
   document.getElementById('modal-ajout').style.display = 'block';
 }
 function fermerAjout(){ document.getElementById('modal-ajout').style.display = 'none'; }
-
 function enregistrerProduit(){
   let nom = document.getElementById('nom-input').value;
   let desc = document.getElementById('desc-input').value;
@@ -222,7 +197,6 @@ function enregistrerProduit(){
   photoData="";
   document.getElementById('apercu').style.display='none';
 }
-
 function afficherProduits(){
   let liste = JSON.parse(localStorage.getItem('aldiana_produits') || '[]');
   if(liste.length === 0) return;
@@ -232,14 +206,4 @@ function afficherProduits(){
   `).join('');
 }
 function supprimerProduit(i){
-  if(!confirm("Supprimer ce produit ?")) return;
-  let liste = JSON.parse(localStorage.getItem('aldiana_produits') || '[]');
-  liste.splice(i,1);
-  localStorage.setItem('aldiana_produits', JSON.stringify(liste));
-  afficherProduits();
-  if(liste.length===0) document.getElementById('mes-produits-section').style.display='none';
-}
-afficherProduits();
-</script>
-</body>
-</html>
+  if(!confirm("Supprimer ce produit ?")) ret
