@@ -38,8 +38,9 @@ footer a{color:#FFD700}
 <a class="btn" href="https://wa.me/24166858083?text=Bonjour%20Aldiana%2C%20je%20veux%20commander">Commander sur WhatsApp</a>
 </header>
 
-<!-- BOUTON VENDEUSE - TOUJOURS VISIBLE EN BAS -->
-<button onclick="ouvrirAjout()" style="position:fixed;bottom:20px;right:15px;z-index:9999;background:#4A234A;color:#fff;border:2px solid #FFD700;padding:14px 18px;border-radius:50px;font-weight:bold;font-size:14px;box-shadow:0 4px 15px rgba(0,0,0,.4)">➕ Ajouter un produit</button>
+<!-- BOUTON VENDEUSE - OUVRE DIRECT LA GALERIE -->
+<input type="file" id="galerie-direct" accept="image/*" style="display:none">
+<button onclick="ouvrirGalerie()" style="position:fixed;bottom:20px;right:15px;z-index:9999;background:#4A234A;color:#fff;border:2px solid #FFD700;padding:14px 18px;border-radius:50px;font-weight:bold;font-size:14px;box-shadow:0 4px 15px rgba(0,0,0,.4)">➕ Ajouter un produit</button>
 
 <!-- PRODUITS QUE ELLE AJOUTE ELLE-MÊME -->
 <div id="mes-produits-section" style="display:none">
@@ -157,46 +158,36 @@ footer a{color:#FFD700}
 </footer>
 
 <script>
-let photoData = "";
-let inputPhoto = document.getElementById('photo-input');
-if(inputPhoto){
-inputPhoto.addEventListener('change', function(e){
+function ouvrirGalerie(){
+  let code = prompt("Code vendeuse ?");
+  if(code !== "6685"){ alert("C'est seulement pour Aldiana."); return; }
+  // Ça ouvre direct sa galerie
+  document.getElementById('galerie-direct').click();
+}
+
+document.getElementById('galerie-direct').addEventListener('change', function(e){
   let f = e.target.files[0];
   if(!f) return;
   let r = new FileReader();
   r.onload = function(ev){
-    photoData = ev.target.result;
-    let img = document.getElementById('apercu');
-    img.src = photoData;
-    img.style.display = 'block';
+    let photo = ev.target.result;
+    // Après la photo, on lui demande juste le nom et le prix
+    let nom = prompt("C'est quoi le nom du produit ?\nEx: Pyjama Rose");
+    if(!nom) return;
+    let prix = prompt("C'est combien ?\nEx: 15.000 FCFA");
+    if(!prix) prix = "Prix à confirmer";
+    let cat = prompt("C'est dans quelle catégorie ?\nÉcris : Pyjamas, Robes, Mundika, Perruques, Noël, Chic Diva");
+    if(!cat) cat = "Nouveaux Produits";
+
+    let liste = JSON.parse(localStorage.getItem('aldiana_produits') || '[]');
+    liste.unshift({photo:photo, nom:nom, desc:"", prix:prix, cat:cat});
+    localStorage.setItem('aldiana_produits', JSON.stringify(liste));
+    afficherProduits();
+    alert("Produit ajouté ! ✅\n" + nom);
   };
   r.readAsDataURL(f);
 });
-}
-function ouvrirAjout(){
-  let code = prompt("Code vendeuse ?");
-  if(code !== "6685"){ alert("Code faux. Demande à Aldiana."); return; }
-  document.getElementById('modal-ajout').style.display = 'block';
-}
-function fermerAjout(){ document.getElementById('modal-ajout').style.display = 'none'; }
-function enregistrerProduit(){
-  let nom = document.getElementById('nom-input').value;
-  let desc = document.getElementById('desc-input').value;
-  let prix = document.getElementById('prix-input').value;
-  let cat = document.getElementById('cat-input').value;
-  if(!photoData || !nom){ alert("Choisis une photo et écris le nom"); return; }
-  let liste = JSON.parse(localStorage.getItem('aldiana_produits') || '[]');
-  liste.unshift({photo:photoData, nom:nom, desc:desc, prix:prix, cat:cat});
-  localStorage.setItem('aldiana_produits', JSON.stringify(liste));
-  afficherProduits();
-  fermerAjout();
-  alert("Produit ajouté ! ✅");
-  document.getElementById('nom-input').value="";
-  document.getElementById('prix-input').value="";
-  document.getElementById('desc-input').value="";
-  photoData="";
-  document.getElementById('apercu').style.display='none';
-}
+
 function afficherProduits(){
   let liste = JSON.parse(localStorage.getItem('aldiana_produits') || '[]');
   if(liste.length === 0) return;
@@ -206,4 +197,12 @@ function afficherProduits(){
   `).join('');
 }
 function supprimerProduit(i){
-  if(!confirm("Supprimer ce produit ?")) ret
+  if(!confirm("Supprimer ce produit ?")) return;
+  let liste = JSON.parse(localStorage.getItem('aldiana_produits') || '[]');
+  liste.splice(i,1);
+  localStorage.setItem('aldiana_produits', JSON.stringify(liste));
+  afficherProduits();
+  if(liste.length===0) document.getElementById('mes-produits-section').style.display='none';
+}
+afficherProduits();
+</script>
