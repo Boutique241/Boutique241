@@ -37,6 +37,65 @@ footer a{color:#FFD700}
 <p>📍 Port-Gentil<br>🚚 Livraison partout au Gabon<br>📱 WhatsApp : 066 85 80 83</p>
 <a class="btn" href="https://wa.me/24166858083?text=Bonjour%20Aldiana%2C%20je%20veux%20commander">Commander sur WhatsApp</a>
 </header>
+<script>
+let photoData = "";
+document.getElementById('photo-input').addEventListener('change', function(e){
+  let f = e.target.files[0];
+  if(!f) return;
+  let r = new FileReader();
+  r.onload = function(ev){
+    photoData = ev.target.result;
+    let img = document.getElementById('apercu');
+    img.src = photoData;
+    img.style.display = 'block';
+  };
+  r.readAsDataURL(f);
+});
+
+function ouvrirAjout(){
+  let code = prompt("Code vendeuse ?");
+  if(code !== "6685"){ alert("Code faux. Demande à Aldiana."); return; }
+  document.getElementById('modal-ajout').style.display = 'block';
+}
+function fermerAjout(){ document.getElementById('modal-ajout').style.display = 'none'; }
+
+function enregistrerProduit(){
+  let nom = document.getElementById('nom-input').value;
+  let desc = document.getElementById('desc-input').value;
+  let prix = document.getElementById('prix-input').value;
+  let cat = document.getElementById('cat-input').value;
+  if(!photoData || !nom){ alert("Choisis une photo et écris le nom"); return; }
+  let liste = JSON.parse(localStorage.getItem('aldiana_produits') || '[]');
+  liste.unshift({photo:photoData, nom:nom, desc:desc, prix:prix, cat:cat});
+  localStorage.setItem('aldiana_produits', JSON.stringify(liste));
+  afficherProduits();
+  fermerAjout();
+  alert("Produit ajouté ! ✅");
+  document.getElementById('nom-input').value="";
+  document.getElementById('prix-input').value="";
+  document.getElementById('desc-input').value="";
+  photoData="";
+  document.getElementById('apercu').style.display='none';
+}
+
+function afficherProduits(){
+  let liste = JSON.parse(localStorage.getItem('aldiana_produits') || '[]');
+  if(liste.length === 0) return;
+  document.getElementById('mes-produits-section').style.display='block';
+  document.getElementById('mes-produits').innerHTML = liste.map((p,i)=>`
+  <div class="card"><img src="${p.photo}"><h3>${p.nom} - ${p.cat}</h3><p>${p.desc}</p><div class="price">${p.prix}</div><a href="https://wa.me/24166858083?text=Bonjour, je veux ${encodeURIComponent(p.nom)}">Commander</a><button onclick="supprimerProduit(${i})" style="display:block;margin:5px auto;background:#ff4444;color:#fff;border:none;padding:6px 12px;border-radius:15px">Supprimer</button></div>
+  `).join('');
+}
+function supprimerProduit(i){
+  if(!confirm("Supprimer ce produit ?")) return;
+  let liste = JSON.parse(localStorage.getItem('aldiana_produits') || '[]');
+  liste.splice(i,1);
+  localStorage.setItem('aldiana_produits', JSON.stringify(liste));
+  afficherProduits();
+  if(liste.length===0) document.getElementById('mes-produits-section').style.display='none';
+}
+afficherProduits();
+</script>
 
 <nav>
 <a href="#pyjama">🌙 Pyjamas</a>
