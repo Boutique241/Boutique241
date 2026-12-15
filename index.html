@@ -86,34 +86,15 @@ Tu n'as plus besoin de courir après les clients.<br>C'est les clients qui vienn
 </div>
 
 <script>
-function commander(num, offre) {
-  var boutique = document.getElementById('boutique' + num).value;
-  var wa = document.getElementById('wa' + num).value;
-  var articles = document.getElementById('articles' + num).value;
-  var prix = document.getElementById('prix' + num).value;
-  if (!boutique || !wa) { alert('Stp, mets le nom de ta boutique et ton numéro WhatsApp ⚠️'); return false; }
-  
-  var texte = "Bonjour Boutique241 👋 Je veux commander MA boutique\n\nMON OFFRE CHOISIE: " + (offre=='8000' ? '8.000 FCFA / MOIS' : '15.000 FCFA - UNE SEULE FOIS À VIE') + "\nNom boutique: " + boutique + "\nMon WhatsApp: " + wa + "\nCe que je vends: " + articles + "\nPrix de mes articles: " + prix;
-
-  // NOTIFICATION PAR E-MAIL vers nashk6029@gmail.com
-  fetch("https://formsubmit.co/ajax/nashk6029@gmail.com", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "Accept": "application/json" },
-    body: JSON.stringify({
-      _subject: "🔔 NOUVEAU CLIENT Boutique241 - " + boutique,
-      _template: "table",
-      _captcha: "false",
-      Nom_boutique: boutique,
-      Offre_choisie: offre == '8000' ? '8.000 FCFA / MOIS' : '15.000 FCFA A VIE',
-      WhatsApp_client: wa,
-      Ce_qu_il_vend: articles,
-      Prix_articles: prix
-    })
-  });
-
-  // Ouvre WhatsApp comme avant
-  window.open("https://wa.me/24174005314?text=" + encodeURIComponent(texte), "_blank");
-  return false;
+function commander(num, offre){
+‎  var boutique = document.getElementById('boutique'+num).value;
+‎  var wa = document.getElementById('wa'+num).value;
+‎  var articles = document.getElementById('articles'+num).value;
+‎  var prix = document.getElementById('prix'+num).value;
+‎  if(!boutique || !wa){ alert('Stp, mets le nom de ta boutique et ton numéro WhatsApp 🙏'); return false; }
+‎  var texte = 'Bonjour Boutique241 💥 Je veux commander MA boutique\n\nOFFRE CHOISIE: ' + (offre=='8000' ? '8.000 FCFA / MOIS' : '15.000 FCFA - UNE SEULE FOIS A VIE') + '\n\n🛍️ Nom de ma boutique: ' + boutique + '\n📲 Mon WhatsApp: ' + wa + '\n📦 Ce que je vends: ' + articles + '\n💰 Prix de mes articles: ' + prix;
+‎  window.open('https://wa.me/24174005314?text=' + encodeURIComponent(texte), '_blank');
+‎  return false;
 }
 </script>
 
