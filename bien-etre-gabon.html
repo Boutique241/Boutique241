@@ -1,1 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bien-être Gabon - Boutique</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#fff}
+.header{background:linear-gradient(#e8f5e9,#b3e5fc);text-align:center;padding:35px 15px;border-bottom:4px solid #1B5E20}
+.header h1{font-size:42px;color:#1B5E20;line-height:1.1}
+.header h1 span{color:#0D47A1}
+.header p{color:#1B5E20;margin-top:12px;font-size:20px}
+.header .wa{font-weight:bold;font-size:22px;margin-top:10px;color:#1B5E20}
+.section{text-align:center;padding:25px 15px}
+.section h2{color:#1B5E20;font-size:36px}
+.section p{font-size:19px;margin-top:10px;color:#333}
+.card{margin:15px;border:3px solid #1B5E20;border-radius:15px;overflow:hidden;background:#fff}
+.card img{width:100%;display:block;max-height:420px;object-fit:cover}
+.card .name{background:#1B5E20;color:white;padding:15px;font-weight:bold;font-size:20px;text-align:center}
+.card .name small{font-weight:normal}
+.order-btn{background:#25D366;color:white;border:none;padding:14px 30px;border-radius:30px;font-size:18px;font-weight:bold;margin-top:12px;cursor:pointer}
+.wa-btn{display:block;background:#25D366;color:white;text-decoration:none;text-align:center;margin:20px;padding:18px;border-radius:40px;font-size:20px;font-weight:bold}
+.admin-btn{display:none;background:#0D47A1;color:white;border:none;padding:15px 25px;border-radius:30px;font-size:18px;font-weight:bold;margin:15px auto;cursor:pointer}
+.del-btn{background:red;color:white;border:none;padding:8px 15px;border-radius:20px;margin:8px;cursor:pointer}
+#formBox{display:none;background:#f1f8e9;border:2px solid #1B5E20;border-radius:15px;padding:20px;margin:15px;text-align:left}
+#formBox input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:10px;font-size:16px}
+#formBox button{background:#1B5E20;color:white;border:none;padding:14px;width:100%;border-radius:30px;font-size:18px;font-weight:bold;cursor:pointer}
+#orderBox{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:99;align-items:center;justify-content:center}
+#orderBox .inner{background:white;width:90%;max-width:400px;border-radius:20px;padding:25px}
+#orderBox input{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:10px;font-size:16px}
+</style>
+</head>
+<body>
 
+<div class="header">
+<h1>✦ BIEN-ÊTRE<br><span>GABON ✦</span></h1>
+<p>Santé - Beauté - Équilibre - Bien-être</p>
+<div class="wa">WhatsApp : 04 23 50 57</div>
+</div>
+
+<div class="section">
+<h2>🌿 NOS ARTICLES</h2>
+<p>Choisissez, commandez sur WhatsApp,<br>on vous répond avec le prix</p>
+<button class="admin-btn" id="addBtn" onclick="document.getElementById('formBox').style.display='block'">+ Ajouter un produit</button>
+<div id="formBox">
+<h3>Ajouter un produit</h3>
+<input id="pName" placeholder="Nom du produit ex: Shilajit + 50g - 35.000 FCFA">
+<input id="pDesc" placeholder="Description ex: 100% Naturel - Énergie">
+<input id="pImg" type="file" accept="image/*">
+<button onclick="saveProduct()">Publier le produit</button>
+</div>
+</div>
+
+<div id="products"></div>
+
+<a class="wa-btn" href="https://wa.me/24104235057">💬 WhatsApp : 04 23 50 57</a>
+
+<!-- FORMULAIRE COMMANDE -->
+<div id="orderBox">
+<div class="inner">
+<h3 style="color:#1B5E20;text-align:center">📦 Ta commande</h3>
+<p id="orderProduct" style="text-align:center;font-weight:bold;margin:10px 0"></p>
+<input id="clientName" placeholder="Ton nom complet *">
+<input id="clientQuartier" placeholder="Ton quartier de livraison * ex: Nzeng-Ayong">
+<input id="clientPhone" placeholder="Ton numéro de téléphone * ex: 06 XX XX XX" type="tel">
+<button onclick="sendOrder()" style="width:100%;background:#25D366;color:white;border:none;padding:16px;border-radius:30px;font-size:18px;font-weight:bold">Envoyer sur WhatsApp ✅</button>
+<button onclick="closeOrder()" style="width:100%;background:#eee;border:none;padding:12px;border-radius:30px;margin-top:10px">Annuler</button>
+</div>
+</div>
+
+<script>
+let defaultProducts = [{name:"SHILAJIT + - 50g - 35.000 FCFA", desc:"100% Naturel - Énergie • Vitalité • Endurance", img:"shilajit.jpg"}];
+let products = JSON.parse(localStorage.getItem('bienetre_products') || 'null') || defaultProducts;
+let isAdmin = window.location.hash === '#admin';
+if(isAdmin){ document.getElementById('addBtn').style.display='block'; }
+
+function render(){
+  let html = "";
+  products.forEach((p,i)=>{
+    html += `<div class="card"><img src="${p.img}"><div class="name">${p.name}<br><small>${p.desc}</small><br><button class="order-btn" onclick="openOrder('${p.name.replace(/'/g,"\\'")}')">Commander</button>${isAdmin?`<br><button class="del-btn" onclick="delProduct(${i})">Supprimer ce produit</button>`:''}</div></div>`;
+  });
+  document.getElementById('products').innerHTML = html;
+}
+function saveProduct(){
+  let name=document.getElementById('pName').value.trim();
+  let desc=document.getElementById('pDesc').value.trim();
+  let file=document.getElementById('pImg').files[0];
+  if(!name){alert("Mets le nom du produit");return;}
+  if(file){
+    let reader=new FileReader();
+    reader.onload=function(e){
+      products.push({name:name,desc:desc,img:e.target.result});
+      localStorage.setItem('bienetre_products',JSON.stringify(products));
+      render(); document.getElementById('formBox').style.display='none';
+    }; reader.readAsDataURL(file);
+  } else {
+    products.push({name:name,desc:desc,img:"shilajit.jpg"});
+    localStorage.setItem('bienetre_products',JSON.stringify(products));
+    render(); document.getElementById('formBox').style.display='none';
+  }
+}
+function delProduct(i){ if(confirm("Supprimer ce produit ?")){ products.splice(i,1); localStorage.setItem('bienetre_products',JSON.stringify(products)); render(); } }
+
+let currentProduct = "";
+function openOrder(productName){
+  currentProduct = productName;
+  document.getElementById('orderProduct').innerText = productName;
+  document.getElementById('orderBox').style.display = 'flex';
+}
+function closeOrder(){ document.getElementById('orderBox').style.display = 'none'; }
+function sendOrder(){
+  let nom = document.getElementById('clientName').value.trim();
+  let quartier = document.getElementById('clientQuartier').value.trim();
+  let tel = document.getElementById('clientPhone').value.trim();
+  if(!nom || !quartier || !tel){ alert("Mets ton nom, ton quartier et ton numéro stp"); return; }
+  let msg = "Bonjour Bien-être Gabon, je veux commander :\n\n" +
+  "🛍️ Produit : " + currentProduct + "\n" +
+  "👤 Nom du client : " + nom + "\n" +
+  "📍 Quartier de livraison : " + quartier + "\n" +
+  "📞 Numéro du client : " + tel;
+  window.open("https://wa.me/24104235057?text=" + encodeURIComponent(msg), "_blank");
+}
+render();
+</script>
+</body>
+</html>
