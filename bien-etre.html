@@ -7,11 +7,10 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#fff}
-.header{background:linear-gradient(#e8f5e9,#b3e5fc);text-align:center;padding:35px 15px;border-bottom:4px solid #1B5E20}
-.header h1{font-size:42px;color:#1B5E20;line-height:1.1}
-.header h1 span{color:#0D47A1}
-.header p{color:#1B5E20;margin-top:12px;font-size:20px}
-.header .wa{font-weight:bold;font-size:22px;margin-top:10px;color:#1B5E20}
+.header{background:white;text-align:center;padding:10px;border-bottom:4px solid #1B5E20}
+.header img{width:95%;max-width:450px;display:block;margin:auto;border-radius:15px}
+.header .wa{font-weight:bold;font-size:20px;margin-top:10px;color:#1B5E20}
+.free-badge{background:#1B5E20;color:white;padding:10px 20px;border-radius:30px;display:inline-block;margin-top:10px;font-weight:bold}
 .section{text-align:center;padding:25px 15px}
 .section h2{color:#1B5E20;font-size:36px}
 .section p{font-size:19px;margin-top:10px;color:#333}
@@ -27,24 +26,27 @@ body{background:#fff}
 #formBox input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:10px;font-size:16px}
 #formBox button{background:#1B5E20;color:white;border:none;padding:14px;width:100%;border-radius:30px;font-size:18px;font-weight:bold;cursor:pointer}
 #orderBox{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:99;align-items:center;justify-content:center}
-#orderBox .inner{background:white;width:90%;max-width:400px;border-radius:20px;padding:25px}
+#orderBox .inner{background:white;width:90%;max-width:400px;border-radius:20px;padding:25px;max-height:90vh;overflow:auto}
 #orderBox input{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:10px;font-size:16px}
+.qty-btn{width:45px;height:45px;border-radius:50%;background:#1B5E20;color:white;font-size:22px;border:none;cursor:pointer}
 </style>
 </head>
 <body>
 
-<div class="header" style="padding:10px;background:white">
-<img src="logo-bien-etre.jpg" style="width:95%;max-width:450px;display:block;margin:auto;border-radius:15px">
-<div class="wa" style="margin-top:10px"></div>
-<div style="background:#1B5E20;color:white;padding:10px 20px;border-radius:30px;display:inline-block;margin-top:10px;font-weight:bold">🚚 Livraison gratuite à Libreville</div>
+<div class="header">
+<img src="logo-bien-etre.jpg">
+<div class="wa">WhatsApp : 04 23 50 57</div>
+<div class="free-badge">🚚 Livraison gratuite à Libreville</div>
 </div>
+
 <div class="section">
 <h2>🌿 NOS ARTICLES</h2>
-<p> commandez sur WhatsApp<br></p>
+<p>Choisissez, commandez sur WhatsApp,<br>on vous répond avec le prix</p>
 <button class="admin-btn" id="addBtn" onclick="document.getElementById('formBox').style.display='block'">+ Ajouter un produit</button>
 <div id="formBox">
 <h3>Ajouter un produit</h3>
 <input id="pName" placeholder="Nom du produit ex: Shilajit + 50g - 35.000 FCFA">
+<input id="pPrice" placeholder="Prix ex: 35000" type="number">
 <input id="pDesc" placeholder="Description ex: 100% Naturel - Énergie">
 <input id="pImg" type="file" accept="image/*">
 <button onclick="saveProduct()">Publier le produit</button>
@@ -53,13 +55,22 @@ body{background:#fff}
 
 <div id="products"></div>
 
-<a class="wa-btn" href="https://wa.me/24104235057">💬 WhatsApp</a>
+<a class="wa-btn" href="https://wa.me/24104235057">💬 WhatsApp : 04 23 50 57</a>
 
-<!-- FORMULAIRE COMMANDE -->
+<!-- FENETRE COMMANDE AVEC QUANTITE -->
 <div id="orderBox">
 <div class="inner">
 <h3 style="color:#1B5E20;text-align:center">📦 Ta commande</h3>
 <p id="orderProduct" style="text-align:center;font-weight:bold;margin:10px 0"></p>
+
+<label style="font-weight:bold">Combien de produits ?</label>
+<div style="display:flex;gap:10px;align-items:center;margin:8px 0">
+<button type="button" class="qty-btn" onclick="changeQty(-1)">-</button>
+<input id="clientQty" type="number" value="1" min="1" style="width:80px;text-align:center">
+<button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
+<span id="totalPrice" style="font-weight:bold;color:#1B5E20">Total : 35.000 FCFA</span>
+</div>
+
 <input id="clientName" placeholder="Ton nom complet *">
 <input id="clientQuartier" placeholder="Ton quartier de livraison * ex: Nzeng-Ayong">
 <input id="clientPhone" placeholder="Ton numéro de téléphone * ex: 06 XX XX XX" type="tel">
@@ -69,32 +80,34 @@ body{background:#fff}
 </div>
 
 <script>
-let defaultProducts = [{name:"SHILAJIT + - 50g - 35.000 FCFA", desc:"100% Naturel - Énergie • Vitalité • Endurance", img:"shilajit.jpg"}];
+let defaultProducts = [{name:"SHILAJIT + - 50g - 35.000 FCFA", price:35000, desc:"100% Naturel - Énergie • Vitalité • Endurance - 🚚 Livraison gratuite", img:"shilajit.jpg"}];
 let products = JSON.parse(localStorage.getItem('bienetre_products') || 'null') || defaultProducts;
 let isAdmin = window.location.hash === '#admin';
 if(isAdmin){ document.getElementById('addBtn').style.display='block'; }
+let currentPrice = 35000;
 
 function render(){
   let html = "";
   products.forEach((p,i)=>{
-    html += `<div class="card"><img src="${p.img}"><div class="name">${p.name}<br><small>${p.desc}</small><br><button class="order-btn" onclick="openOrder('${p.name.replace(/'/g,"\\'")}')">Commander</button>${isAdmin?`<br><button class="del-btn" onclick="delProduct(${i})">Supprimer ce produit</button>`:''}</div></div>`;
+    html += `<div class="card"><img src="${p.img}"><div class="name">${p.name}<br><small>${p.desc}</small><br><button class="order-btn" onclick="openOrder('${p.name.replace(/'/g,"\\'")}', ${p.price})">Commander</button>${isAdmin?`<br><button class="del-btn" onclick="delProduct(${i})">Supprimer ce produit</button>`:''}</div></div>`;
   });
   document.getElementById('products').innerHTML = html;
 }
 function saveProduct(){
   let name=document.getElementById('pName').value.trim();
+  let price=parseInt(document.getElementById('pPrice').value) || 35000;
   let desc=document.getElementById('pDesc').value.trim();
   let file=document.getElementById('pImg').files[0];
   if(!name){alert("Mets le nom du produit");return;}
   if(file){
     let reader=new FileReader();
     reader.onload=function(e){
-      products.push({name:name,desc:desc,img:e.target.result});
+      products.push({name:name,price:price,desc:desc,img:e.target.result});
       localStorage.setItem('bienetre_products',JSON.stringify(products));
       render(); document.getElementById('formBox').style.display='none';
     }; reader.readAsDataURL(file);
   } else {
-    products.push({name:name,desc:desc,img:"shilajit.jpg"});
+    products.push({name:name,price:price,desc:desc,img:"shilajit.jpg"});
     localStorage.setItem('bienetre_products',JSON.stringify(products));
     render(); document.getElementById('formBox').style.display='none';
   }
@@ -102,19 +115,40 @@ function saveProduct(){
 function delProduct(i){ if(confirm("Supprimer ce produit ?")){ products.splice(i,1); localStorage.setItem('bienetre_products',JSON.stringify(products)); render(); } }
 
 let currentProduct = "";
-function openOrder(productName){
+function openOrder(productName, price){
   currentProduct = productName;
+  currentPrice = price || 35000;
   document.getElementById('orderProduct').innerText = productName;
+  document.getElementById('clientQty').value = 1;
+  document.getElementById('totalPrice').innerText = "Total : " + currentPrice.toLocaleString('fr-FR') + " FCFA";
   document.getElementById('orderBox').style.display = 'flex';
 }
 function closeOrder(){ document.getElementById('orderBox').style.display = 'none'; }
+function changeQty(n){
+  let q = document.getElementById('clientQty');
+  let v = parseInt(q.value) + n;
+  if(v < 1) v = 1;
+  q.value = v;
+  updateTotal();
+}
+function updateTotal(){
+  let v = parseInt(document.getElementById('clientQty').value) || 1;
+  document.getElementById('totalPrice').innerText = "Total : " + (v * currentPrice).toLocaleString('fr-FR') + " FCFA";
+}
+document.getElementById('clientQty').addEventListener('input', updateTotal);
+
 function sendOrder(){
+  let qty = document.getElementById('clientQty').value;
   let nom = document.getElementById('clientName').value.trim();
   let quartier = document.getElementById('clientQuartier').value.trim();
   let tel = document.getElementById('clientPhone').value.trim();
   if(!nom || !quartier || !tel){ alert("Mets ton nom, ton quartier et ton numéro stp"); return; }
+  let total = (parseInt(qty) * currentPrice).toLocaleString('fr-FR');
   let msg = "Bonjour Bien-être Gabon, je veux commander :\n\n" +
   "🛍️ Produit : " + currentProduct + "\n" +
+  "🔢 Quantité : " + qty + " boîte(s)\n" +
+  "💰 Total : " + total + " FCFA\n" +
+  "🚚 Livraison gratuite à Libreville\n" +
   "👤 Nom du client : " + nom + "\n" +
   "📍 Quartier de livraison : " + quartier + "\n" +
   "📞 Numéro du client : " + tel;
