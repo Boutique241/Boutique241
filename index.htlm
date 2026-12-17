@@ -26,7 +26,6 @@ footer{padding:20px;color:#888;font-size:13px}
 </head>
 <body>
 
-<!-- COUVERTURE + LOGO NASH SHOP -->
 <header>
 <img src="cover.jpg" style="width:100%;display:block">
 <img src="logo.png" style="width:140px;height:140px;border-radius:50%;border:4px solid white;margin:-70px auto 10px;display:block;position:relative;background:white;object-fit:cover">
@@ -34,7 +33,6 @@ footer{padding:20px;color:#888;font-size:13px}
 <p style="padding-bottom:20px;margin:5px 0 0">Moika Collagène Wrapping Mask - 6.000 FCFA - Libreville</p>
 </header>
 
-<!-- PRODUIT PRINCIPAL NASH SHOP -->
 <div class="hero">
 <img src="affiche.jpg" style="width:100%;max-width:420px;border-radius:20px">
 <h2>MOIKA Collagène Wrapping Mask</h2>
@@ -57,7 +55,6 @@ footer{padding:20px;color:#888;font-size:13px}
 <div class="wa">Nash Shop - WhatsApp : 065984601 | Paiement : Moov Money / Espèces à la livraison</div>
 </div>
 
-<!-- BENEFICES -->
 <div class="benefits">
 <h3>✅ Pourquoi il cartonne ?</h3>
 <p>✔️ Repulpe et raffermit la peau</p>
@@ -74,7 +71,6 @@ footer{padding:20px;color:#888;font-size:13px}
 <p>⚠️ Fais un petit test sur le bras avant la 1ère utilisation.</p>
 </div>
 
-<!-- BOUTON ADMIN NASH SHOP -->
 <button class="admin-btn" onclick="document.getElementById('formBox').style.display='block'">+ Ajouter un produit</button>
 
 <div id="formBox">
@@ -89,7 +85,6 @@ footer{padding:20px;color:#888;font-size:13px}
 
 <div id="products"></div>
 
-<!-- PREUVES NASH SHOP -->
 <div style="padding:20px">
 <h2>💖 Résultats de nos clients - Nash Shop</h2>
 <p>Peau plus lisse, plus nette, plus éclatante au réveil ✨</p>
