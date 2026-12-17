@@ -31,8 +31,7 @@ img{max-width:100%;border-radius:20px}
 </header>
 
 <div class="hero">
-<!-- IMAGE PRINCIPALE - LIEN DIRECT GITHUB -->
-<img src="https://raw.githubusercontent.com/Boutique241/Nash-shop/main/moika.jpg" alt="Moika" style="width:100%;max-width:420px" onerror="this.src='https://raw.githubusercontent.com/Boutique241/Nash-shop/main/affiche.jpg'">
+<img src="https://raw.githubusercontent.com/Boutique241/Boutique241/main/moika.jpg" style="width:100%;max-width:420px" alt="Moika">
 <h2>MOIKA Collagène Wrapping Mask</h2>
 <div class="price">6.000 FCFA <span class="old-price">10.000 FCFA</span></div>
 <p>75ml - 100% Original - Stock à Libreville - Nash Shop</p>
@@ -49,7 +48,7 @@ img{max-width:100%;border-radius:20px}
 
 <a class="btn" id="orderBtn" href="https://wa.me/24165984601?text=Bonjour%20Nash%20Shop%20je%20veux%20commander%201%20x%20MOIKA%20%C3%A0%206.000%20FCFA">💬 Commander sur WhatsApp</a>
 <a class="btn btn2" href="tel:+24165984601">📞 Appeler : 065984601</a>
-<div class="wa">Nash Shop - WhatsApp : 065984601 | Paiement : Airtel money/ Espèces à la livraison</div>
+<div class="wa">Nash Shop - WhatsApp : 065984601 | Paiement : Moov Money / Espèces à la livraison</div>
 </div>
 
 <div class="benefits">
@@ -67,11 +66,11 @@ img{max-width:100%;border-radius:20px}
 <div style="padding:20px">
 <h2>💖 Résultats de nos clients - Nash Shop</h2>
 <div class="card">
-<img src="https://raw.githubusercontent.com/Boutique241/Nash-shop/main/preuve1.jpg" alt="Preuve 1">
+<img src="https://raw.githubusercontent.com/Boutique241/Boutique241/main/preuve1.jpg" alt="Preuve 1">
 <p><b>Résultat après 3 semaines</b><br>Peau plus nette, boutons atténués, teint plus uniforme.</p>
 </div>
 <div class="card">
-<img src="https://raw.githubusercontent.com/Boutique241/Nash-shop/main/preuve2.jpg" alt="Preuve 2">
+<img src="https://raw.githubusercontent.com/Boutique241/Boutique241/main/preuve2.jpg" alt="Preuve 2">
 <p><b>Before / After - Client satisfait</b><br>Texture de peau lissée, éclat retrouvé.</p>
 </div>
 <a class="btn" href="https://wa.me/24165984601?text=Bonjour%20j'ai%20vu%20les%20preuves%20sur%20Nash%20Shop%2C%20je%20veux%20commander%20le%20MOIKA%20%C3%A0%206.000%20FCFA">Je veux le même résultat - 6.000 FCFA 💬</a>
