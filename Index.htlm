@@ -3,57 +3,92 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NASH SHOP - Moika Collagène Mask</title>
+<title>Nash Shop - Libreville</title>
 <style>
-  body{font-family:Arial,sans-serif;margin:0;background:#fff5f8;color:#333;text-align:center}
-  header{background:#ff2e7a;color:white;padding:20px;font-size:28px;font-weight:bold;letter-spacing:2px}
-  .slogan{font-size:14px;font-weight:normal}
-  .container{max-width:450px;margin:auto;padding:15px}
-  img{width:100%;border-radius:20px}
-  .badge{background:#ffe0ec;color:#ff2e7a;padding:8px 15px;border-radius:20px;display:inline-block;font-weight:bold;margin:10px 0}
-  h1{font-size:24px;margin:10px 0}
-  .price{font-size:30px;color:#ff2e7a;font-weight:bold}
-  .old-price{text-decoration:line-through;color:#999;font-size:16px}
-  .desc{text-align:left;background:white;padding:15px;border-radius:15px;box-shadow:0 2px 10px rgba(0,0,0,0.08);line-height:1.6}
-  .btn{display:block;background:#25D366;color:white;padding:16px;border-radius:50px;text-decoration:none;font-weight:bold;font-size:18px;margin:20px 0}
-  .btn2{display:block;background:#ff2e7a;color:white;padding:16px;border-radius:50px;text-decoration:none;font-weight:bold;font-size:18px}
-  footer{font-size:12px;color:#999;padding:20px}
+body{font-family:Arial,sans-serif;margin:0;background:#fff5f8;color:#333;text-align:center}
+header{background:linear-gradient(135deg,#ff2e7e,#ff7eb6);color:white;padding:30px 15px 25px}
+header h1{margin:5px 0;font-size:32px}
+.logo-circle{width:90px;height:90px;background:white;color:#ff2e7e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:bold;margin:0 auto 10px}
+.hero{padding:20px}
+.price{font-size:28px;font-weight:bold;color:#ff2e7e;margin:10px 0}
+.old-price{text-decoration:line-through;color:#999;font-size:18px}
+.btn{display:block;background:#25D366;color:white;text-decoration:none;padding:16px 25px;border-radius:30px;font-size:18px;font-weight:bold;margin:15px auto;max-width:350px}
+.btn2{background:#0D47A1}
+.card{background:white;margin:15px auto;padding:15px;border-radius:20px;box-shadow:0 2px 10px rgba(0,0,0,0.08);text-align:left;max-width:420px}
+.wa{background:#e8f5e9;padding:12px;border-radius:10px;font-weight:bold;margin-top:15px;max-width:400px;margin-left:auto;margin-right:auto}
+.benefits{text-align:left;max-width:420px;margin:0 auto;padding:0 20px}
+footer{padding:20px;color:#888;font-size:13px}
+.qty-btn{width:45px;height:45px;font-size:22px;border-radius:50%;cursor:pointer;border:1px solid #ddd;background:#fff}
+img{max-width:100%;border-radius:20px}
 </style>
 </head>
 <body>
 
-<header>NASH SHOP
-<div class="slogan">✨ Ton Glow commence ici ✨</div>
+<header>
+<div class="logo-circle">NS</div>
+<h1>✨ Nash Shop ✨</h1>
+<p style="margin:5px 0 0">Moika Collagène Wrapping Mask - 6.000 FCFA - Libreville</p>
 </header>
 
-<div class="container">
-  <img src="moika.jpg" alt="Moika Collagene Mask">
-  <div class="badge">🔥 BEST SELLER - STOCK LIMITÉ</div>
+<div class="hero">
+<!-- IMAGE PRINCIPALE - LIEN DIRECT GITHUB -->
+<img src="https://raw.githubusercontent.com/Boutique241/Nash-shop/main/moika.jpg" alt="Moika" style="width:100%;max-width:420px" onerror="this.src='https://raw.githubusercontent.com/Boutique241/Nash-shop/main/affiche.jpg'">
+<h2>MOIKA Collagène Wrapping Mask</h2>
+<div class="price">6.000 FCFA <span class="old-price">10.000 FCFA</span></div>
+<p>75ml - 100% Original - Stock à Libreville - Nash Shop</p>
 
-  <h1>MOIKA Collagène Wrapping Mask</h1>
-  <p>Masque pelable au collagène - Effet Glass Skin</p>
-
-  <p><span class="old-price">9.000 FCFA</span> <span class="price">6.000 FCFA</span></p>
-
-  <div class="desc">
-    <b>✨ Pourquoi tu vas l'adorer :</b><br>
-    ✔ Hydrate en profondeur<br>
-    ✔ Ressert les pores<br>
-    ✔ Donne un effet peau de verre / Glass Skin<br>
-    ✔ Teint lumineux et uniforme<br>
-    ✔ Idéal avant un événement, un shooting, un date<br><br>
-    <b>📦 Contenu :</b> 1 Boîte Moika Mask<br>
-    <b>🚚 Livraison :</b> Libreville<br>
-    <b>💳 Paiement :</b> À la livraison / Airtel Money
-  </div>
-
-  https://wa.me/24165984601?text=Bonjour%20NASH%20SHOP%20!%20Je%20veux%20commander%20le%20Masque%20MOIKA%20%C3%A0%20206000%20FCFA%20sur%20WHATSAPP
-  https://wa.me/24165984601?text=Bonjour%20NASH%20SHOP%2C%20j'ai%20une%20QUESTION
-
-  <p>⭐⭐⭐⭐⭐ 4.9/5 - +200 clientes satisfaites</p>
+<div style="background:white;padding:15px;border-radius:20px;max-width:350px;margin:15px auto">
+<p style="margin:0;font-weight:bold">Combien tu veux commander ?</p>
+<div style="display:flex;justify-content:center;align-items:center;gap:15px;margin:15px 0">
+<button class="qty-btn" onclick="changeQty(-1)">-</button>
+<span id="qty" style="font-size:24px;font-weight:bold">1</span>
+<button class="qty-btn" onclick="changeQty(1)" style="border:none;background:#ff2e7e;color:white">+</button>
+</div>
+<p style="margin:0">Total : <b id="total" style="color:#ff2e7e;font-size:20px">6.000 FCFA</b></p>
 </div>
 
-<footer>© 2026 NASH SHOP - Libreville, Gabon<br>Tous droits réservés</footer>
+<a class="btn" id="orderBtn" href="https://wa.me/24165984601?text=Bonjour%20Nash%20Shop%20je%20veux%20commander%201%20x%20MOIKA%20%C3%A0%206.000%20FCFA">💬 Commander sur WhatsApp</a>
+<a class="btn btn2" href="tel:+24165984601">📞 Appeler : 065984601</a>
+<div class="wa">Nash Shop - WhatsApp : 065984601 | Paiement : Moov Money / Espèces à la livraison</div>
+</div>
 
+<div class="benefits">
+<h3>✅ Pourquoi il cartonne ?</h3>
+<p>✔️ Repulpe et raffermit la peau</p>
+<p>✔️ Lisse les ridules et resserre les pores</p>
+<p>✔️ Hydratation intense toute la nuit</p>
+<p>✔️ Teint lumineux effet "glass skin" au réveil</p>
+<p>✔️ Collagène + Vitamine C + Niacinamide + Acide Hyaluronique</p>
+<h3>📝 Comment l'utiliser ?</h3>
+<p>1. Le soir, visage propre et sec<br>2. Applique une couche fine<br>3. Laisse sécher 15 min puis dors avec<br>4. Le matin, retire le film et rince</p>
+<p>2 à 3 fois par semaine.</p>
+</div>
+
+<div style="padding:20px">
+<h2>💖 Résultats de nos clients - Nash Shop</h2>
+<div class="card">
+<img src="https://raw.githubusercontent.com/Boutique241/Nash-shop/main/preuve1.jpg" alt="Preuve 1">
+<p><b>Résultat après 3 semaines</b><br>Peau plus nette, boutons atténués, teint plus uniforme.</p>
+</div>
+<div class="card">
+<img src="https://raw.githubusercontent.com/Boutique241/Nash-shop/main/preuve2.jpg" alt="Preuve 2">
+<p><b>Before / After - Client satisfait</b><br>Texture de peau lissée, éclat retrouvé.</p>
+</div>
+<a class="btn" href="https://wa.me/24165984601?text=Bonjour%20j'ai%20vu%20les%20preuves%20sur%20Nash%20Shop%2C%20je%20veux%20commander%20le%20MOIKA%20%C3%A0%206.000%20FCFA">Je veux le même résultat - 6.000 FCFA 💬</a>
+</div>
+
+<footer>© 2026 Nash Shop - Libreville - WhatsApp 065984601</footer>
+
+<script>
+var qty=1; var prix=6000;
+function changeQty(n){
+qty=qty+n; if(qty<1)qty=1; if(qty>20)qty=20;
+document.getElementById('qty').innerText=qty;
+var total=qty*prix;
+document.getElementById('total').innerText=total.toLocaleString('fr-FR')+' FCFA';
+var msg="Bonjour Nash Shop 👋 Je veux commander "+qty+" x MOIKA Collagène Wrapping Mask à "+total.toLocaleString('fr-FR')+" FCFA. C'est encore disponible ?";
+document.getElementById('orderBtn').href="https://wa.me/24165984601?text="+encodeURIComponent(msg);
+}
+</script>
 </body>
 </html>
