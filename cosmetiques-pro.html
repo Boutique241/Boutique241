@@ -9,20 +9,27 @@
   body{background:#f0f7f0}
   .header{background:#1a7a3a;color:white;text-align:center;padding:35px 20px;border-radius:0 0 30px 30px}
   .header h1{font-size:32px}
-  .header p{margin-top:8px;opacity:.9}
   .badge{background:#ffd700;color:#1a3a1a;display:inline-block;padding:6px 14px;border-radius:20px;font-weight:bold;margin-top:12px;font-size:13px}
   .container{padding:20px;max-width:420px;margin:auto}
-  .card{background:white;border-radius:20px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.1);text-align:center;padding-bottom:20px}
+  .card{background:white;border-radius:20px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.1);text-align:center;padding-bottom:20px;margin-bottom:20px}
   .card img{width:100%;height:auto;display:block}
   .card h2{color:#1a7a3a;margin:15px 0 5px;font-size:24px}
   .card p{color:#555;padding:0 20px;line-height:1.5;font-size:15px}
   .price{font-size:28px;color:#1a7a3a;font-weight:bold;margin:15px 0}
-  .price span{font-size:14px;color:#888;text-decoration:line-through}
-  .btn{display:block;background:#25D366;color:white;text-decoration:none;padding:16px;margin:10px 20px;border-radius:50px;font-weight:bold;font-size:17px}
+  .qty{display:flex;justify-content:center;align-items:center;gap:15px;margin:10px 0}
+  .qty button{width:45px;height:45px;border-radius:50%;border:2px solid #1a7a3a;background:white;color:#1a7a3a;font-size:22px;font-weight:bold;cursor:pointer}
+  .qty span{font-size:22px;font-weight:bold;min-width:30px}
+  .btn{display:block;background:#25D366;color:white;text-decoration:none;padding:16px;margin:10px 20px;border-radius:50px;font-weight:bold;font-size:17px;border:none;width:calc(100% - 40px);cursor:pointer}
   .btn2{display:block;background:#1a7a3a;color:white;text-decoration:none;padding:14px;margin:0 20px;border-radius:50px;font-weight:bold}
-  .infos{background:white;margin-top:20px;border-radius:20px;padding:20px}
+  .cart{background:#1a7a3a;color:white;border-radius:20px;padding:20px;margin-bottom:20px;text-align:center;position:sticky;top:10px;z-index:10}
+  .cart h3{margin-bottom:5px}
+  .cart p{font-size:14px;opacity:.9}
+  .infos{background:white;border-radius:20px;padding:20px}
   .infos h3{color:#1a7a3a;margin-bottom:10px}
   .infos li{list-style:none;padding:7px 0;border-bottom:1px solid #eee}
+  .add-prod{background:white;border:2px dashed #1a7a3a;border-radius:20px;padding:20px;text-align:center;margin-top:20px}
+  .add-prod input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
+  .add-btn{background:#1a7a3a;color:white;border:none;padding:14px 25px;border-radius:50px;font-weight:bold;cursor:pointer;width:100%}
   .footer{text-align:center;color:#888;font-size:12px;padding:20px}
 </style>
 </head>
@@ -32,25 +39,85 @@
   <p>Le secret d'une peau douce et naturelle</p>
   <div class="badge">✨ 100% NATUREL - LIBREVILLE</div>
 </div>
+
 <div class="container">
-  <div class="card">
-    <img src="Meta_AI_photo2682363102568745444_20261217_221740.jpeg" alt="Crème Aloe Vera">
-    <h2>Crème Aloe Vera</h2>
-    <p>Hydrate, apaise et répare ta peau en douceur. Pour un teint éclatant, doux et naturel, tous les jours.</p>
-    <div class="price">15.000 FCFA <span>20.000 FCFA</span></div>
-    <a class="btn" href="https://wa.me/24177882565?text=Bonjour%20Cosm%C3%A9tiques%20Pro%2C%20je%20veux%20commander%20la%20Cr%C3%A8me%20Aloe%20Vera%20%C3%A0%2015.000F">📲 Commander sur WhatsApp</a>
-    <a class="btn2" href="tel:+24177882565">📞 Appeler la boutique</a>
+  <div class="cart" id="cartBox">
+    <h3>🛒 Panier : <span id="cartCount">0</span> article(s)</h3>
+    <p>Total : <b><span id="cartTotal">0</span> FCFA</b></p>
+    <button onclick="commander()" style="background:#ffd700;color:#1a3a1a;border:none;padding:12px 20px;border-radius:50px;font-weight:bold;margin-top:10px;cursor:pointer;width:100%">Commander sur WhatsApp</button>
   </div>
+
+  <div id="products">
+    <div class="card">
+      <img src="Meta_AI_photo2682363102568745444_20261217_221740.jpeg" alt="Crème Aloe Vera">
+      <h2>Crème Aloe Vera</h2>
+      <p>Hydrate, apaise et répare ta peau en douceur.</p>
+      <div class="price">15.000 FCFA</div>
+      <p>Choisis combien tu veux :</p>
+      <div class="qty">
+        <button onclick="changeQty(this,-1)">-</button>
+        <span>1</span>
+        <button onclick="changeQty(this,1)">+</button>
+      </div>
+      <button class="btn" onclick="addToCart(this,'Crème Aloe Vera',15000)">🛒 Ajouter au panier</button>
+    </div>
+  </div>
+
+  <div class="add-prod">
+    <h3 style="color:#1a7a3a">➕ Ajouter un nouveau produit</h3>
+    <p style="font-size:13px;color:#888;margin:5px 0">Pour le propriétaire de la boutique</p>
+    <input id="newName" placeholder="Nom du produit ex: Savon Aloe">
+    <input id="newPrice" type="number" placeholder="Prix ex: 5000">
+    <input id="newImg" placeholder="Lien photo ou nom image ex: savon.jpg">
+    <button class="add-btn" onclick="addProduct()">Ajouter le produit</button>
+  </div>
+
   <div class="infos">
     <h3>Pourquoi choisir Aloe Vera ?</h3>
     <li>✅ Hydratation intense 24h</li>
     <li>✅ Apaise les irritations</li>
     <li>✅ Pour tous types de peau</li>
-    <li>✅ Résultats visibles en 7 jours</li>
     <li>📦 Livraison rapide à Libreville</li>
     <li>💰 Paiement : Moov Money / Airtel Money / Espèces</li>
   </div>
   <p class="footer">Cosmétiques Pro © 2026 - Boutique créée par Boutique241<br>Libreville, Gabon</p>
 </div>
+
+<script>
+let cart = [];
+let total = 0;
+function changeQty(btn, delta){
+  let span = btn.parentElement.querySelector('span');
+  let q = parseInt(span.innerText) + delta;
+  if(q < 1) q = 1;
+  if(q > 20) q = 20;
+  span.innerText = q;
+}
+function addToCart(btn, name, price){
+  let qty = parseInt(btn.parentElement.querySelector('.qty span').innerText);
+  cart.push(name + ' x' + qty);
+  total += price * qty;
+  document.getElementById('cartCount').innerText = cart.length;
+  document.getElementById('cartTotal').innerText = total.toLocaleString();
+  alert(name + ' x' + qty + ' ajouté au panier ! 🛒 Total : ' + total.toLocaleString() + ' FCFA');
+}
+function commander(){
+  if(cart.length === 0){ alert('Ton panier est vide, ajoute un produit d\'abord !'); return; }
+  let msg = 'Bonjour Cosmétiques Pro, je veux commander : ' + cart.join(', ') + ' - Total : ' + total.toLocaleString() + ' FCFA';
+  window.open('https://wa.me/24177882565?text=' + encodeURIComponent(msg), '_blank');
+}
+function addProduct(){
+  let name = document.getElementById('newName').value;
+  let price = document.getElementById('newPrice').value;
+  let img = document.getElementById('newImg').value || 'Meta_AI_photo2682363102568745444_20261217_221740.jpeg';
+  if(!name || !price){ alert('Mets le nom et le prix !'); return; }
+  let div = document.createElement('div');
+  div.className = 'card';
+  div.innerHTML = '<img src="'+img+'"><h2>'+name+'</h2><p>Nouveau produit Cosmétiques Pro</p><div class="price">'+parseInt(price).toLocaleString()+' FCFA</div><p>Choisis combien tu veux :</p><div class="qty"><button onclick="changeQty(this,-1)">-</button><span>1</span><button onclick="changeQty(this,1)">+</button></div><button class="btn" onclick="addToCart(this,\''+name+'\','+price+')">🛒 Ajouter au panier</button>';
+  document.getElementById('products').appendChild(div);
+  alert('Produit ajouté ! ✅');
+  document.getElementById('newName').value=''; document.getElementById('newPrice').value=''; document.getElementById('newImg').value='';
+}
+</script>
 </body>
 </html>
